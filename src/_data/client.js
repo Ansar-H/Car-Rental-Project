@@ -1,6 +1,5 @@
 module.exports = {
   name: "Elite Rentals",
-  email: "info@eliterentals.co.uk",
   phoneForTel: "44-7700-000000",
   phoneFormatted: "(44) 7700 000000",
   address: {

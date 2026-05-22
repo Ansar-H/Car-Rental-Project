@@ -423,7 +423,7 @@
 <--- -------------------------- -*/
 @media only screen and (min-width: 0rem) {
   #why-us {
-    padding: var(--sectionPadding);
+    padding: clamp(5rem, 10vw, 8rem) 1rem;
     background: var(--surface-1);
     position: relative;
     overflow: hidden;
@@ -449,7 +449,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: clamp(2.5rem, 5vw, 4rem);
+    gap: clamp(2rem, 4vw, 3rem);
     position: relative;
     z-index: 1;
   }
@@ -460,11 +460,14 @@
     flex-direction: column;
     align-items: center;
   }
+  #why-us .cs-left-col .cs-title {
+    margin-bottom: 0.875rem;
+  }
   #why-us .cs-left-col .cs-text {
     text-align: center;
   }
   #why-us .cs-why-cta {
-    margin-top: 1.75rem;
+    margin-top: 1.5rem;
   }
   #why-us .cs-feature-group {
     width: 100%;
@@ -547,23 +550,22 @@
 @media only screen and (min-width: 64rem) {
   #why-us .cs-container {
     flex-direction: row;
-    align-items: flex-start;
-    gap: clamp(3rem, 6vw, 5.5rem);
+    /* Centre vertically so the left column sits opposite the middle of the card grid */
+    align-items: center;
+    gap: clamp(3rem, 5vw, 4.5rem);
   }
   #why-us .cs-left-col {
     width: 42%;
-    max-width: 30rem;
+    max-width: 28rem;
     flex-shrink: 0;
-    position: sticky;
-    top: 7.5rem;
-    align-self: flex-start;
     text-align: left;
     align-items: flex-start;
   }
-  /* Constrain the headline so 'Straightforward.' fits inside the sticky column */
+  /* Constrain the headline so 'Straightforward.' fits inside the column */
   #why-us .cs-left-col .cs-title {
     font-size: clamp(2rem, 3.4vw, 3.25rem);
     max-width: 100%;
+    margin-bottom: 1.25rem;
   }
   #why-us .cs-left-col .cs-text {
     text-align: left;
@@ -571,6 +573,7 @@
   #why-us .cs-feature-group {
     flex: 1;
     grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
   }
 }
 
