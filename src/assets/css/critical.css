@@ -1,97 +1,158 @@
 /*-- -------------------------- -->
 <---           Hero             -->
 <--- -------------------------- -*/
+@keyframes pulse-dot {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(74, 222, 128, 0);
+  }
+}
+@keyframes orb-drift {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.7;
+  }
+  40% {
+    transform: translate(3rem, -2.5rem) scale(1.1);
+    opacity: 1;
+  }
+  70% {
+    transform: translate(-1.5rem, 1.5rem) scale(0.94);
+    opacity: 0.6;
+  }
+}
+@keyframes cs-hero-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
   #hero-1295 {
-    /* 150px - 350px */
-    padding: clamp(9rem, 30.95vw, 21.875rem) 1rem;
-    padding-bottom: 3rem;
+    padding: clamp(8rem, 22vw, 14rem) 1.25rem clamp(4rem, 10vw, 7rem);
     position: relative;
     z-index: 1;
-    /* prevents overflow from the images sitting outside the screen */
     overflow: hidden;
     margin-bottom: -1px;
+    isolation: isolate;
+  }
+  #hero-1295::after {
+    content: "";
+    position: absolute;
+    width: 60rem;
+    height: 60rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200, 197, 188, 0.1) 0%, transparent 60%);
+    top: -22rem;
+    right: -12rem;
+    z-index: 0;
+    pointer-events: none;
+    animation: orb-drift 14s ease-in-out infinite;
+    filter: blur(40px);
   }
   #hero-1295 .cs-container {
     width: 100%;
-    max-width: 80rem;
+    max-width: 82.5rem;
     margin: auto;
     position: relative;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
-    /* 48px - 64px */
-    gap: clamp(3rem, 7vw, 4rem);
+    gap: 0;
   }
   #hero-1295 .cs-content {
-    /* set text align to left if content needs to be left aligned */
-    text-align: center;
+    text-align: left;
     width: 100%;
-    max-width: 39.375rem;
+    max-width: 44rem;
     display: flex;
     flex-direction: column;
-    /* centers content horizontally, set to flex-start to left align */
-    align-items: center;
+    align-items: flex-start;
     position: relative;
     z-index: 10;
   }
-  #hero-1295 .cs-topper {
-    font-size: var(--topperFontSize);
-    line-height: 1.2em;
+
+  /* Staggered reveal */
+  #hero-1295 .cs-live-badge,
+  #hero-1295 .cs-title,
+  #hero-1295 .cs-text,
+  #hero-1295 .cs-button-group {
+    animation-fill-mode: both;
+    animation-name: cs-hero-reveal;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    animation-duration: 0.9s;
+  }
+  #hero-1295 .cs-live-badge { animation-delay: 0s; }
+  #hero-1295 .cs-title       { animation-delay: 0.12s; }
+  #hero-1295 .cs-text        { animation-delay: 0.24s; }
+  #hero-1295 .cs-button-group { animation-delay: 0.36s; }
+
+  #hero-1295 .cs-live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4375rem 0.875rem 0.4375rem 0.75rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--hairline-2);
+    border-radius: 999px;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
-    text-align: center;
-    letter-spacing: 0.1em;
-    font-weight: 700;
-    color: var(--primary);
-    margin-bottom: 0.25rem;
+    color: var(--bodyTextColorWhite);
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+  #hero-1295 .cs-live-dot {
+    width: 0.4375rem;
+    height: 0.4375rem;
+    background: var(--live);
+    border-radius: 50%;
     display: block;
+    flex: none;
+    animation: pulse-dot 2.4s var(--ease-soft) infinite;
   }
   #hero-1295 .cs-title {
-    /* 39px - 61px */
-    font-size: clamp(2.4375rem, 6.4vw, 3.8125rem);
-    font-weight: 900;
-    line-height: 1.2em;
-    width: 110%;
-    max-width: 30ch;
-    margin: 0 0 1rem;
+    font-size: clamp(2.5rem, 6.4vw, 5rem);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    width: 100%;
+    max-width: 18ch;
+    margin: 0 0 1.5rem;
     color: var(--headerColor);
     position: relative;
+    background: linear-gradient(135deg, #ffffff 30%, #e8e5de 65%, var(--primary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-wrap: balance;
   }
   #hero-1295 .cs-text {
-    /* 16px - 20px */
-    font-size: clamp(1rem, 2.5vw, 1.25rem);
-    line-height: 1.5em;
+    font-size: clamp(1rem, 1.5vw, 1.125rem);
+    line-height: 1.65;
     width: 100%;
-    max-width: 43.75rem;
-    /* 28px - 40px */
-    margin: 0 0 clamp(1.75rem, 4vw, 2.5rem);
-    color: var(--primary);
+    max-width: 33rem;
+    margin: 0 0 2.5rem;
+    color: var(--bodyTextColor);
   }
-  #hero-1295 .cs-picture {
-    width: 100%;
-    /* 427px - 468px */
-    max-width: clamp(26.6875rem, 50vw, 29.25rem);
-    height: auto;
+  #hero-1295 .cs-button-group {
     display: flex;
-    align-items: flex-end;
-    position: relative;
-    z-index: 7;
-  }
-  #hero-1295 .cs-picture img {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
     width: 100%;
-    height: auto;
-  }
-  #hero-1295 .cs-floater {
-    width: 68.125rem;
-    height: auto;
-    opacity: 0.1;
-    display: none;
-    position: absolute;
-    right: 0;
-    top: 4%;
-    z-index: 1;
   }
   #hero-1295 .cs-background {
     width: 100%;
@@ -103,17 +164,24 @@
     z-index: -1;
   }
   #hero-1295 .cs-background:before {
-    /* background color overlay */
     content: "";
     position: absolute;
     display: block;
     height: 100%;
     width: 100%;
-    background: #1a1a1a;
-    opacity: 0.6;
+    /* Heavier left-side wash so the headline reads cleanly; lighter on the right so the car shows through */
+    background: linear-gradient(105deg, rgba(8, 8, 12, 0.95) 0%, rgba(8, 8, 12, 0.7) 35%, rgba(8, 8, 12, 0.25) 65%, rgba(8, 8, 12, 0.5) 100%);
     top: 0;
     left: 0;
     z-index: 1;
+  }
+  #hero-1295 .cs-background:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, var(--surface-1) 0%, transparent 30%);
+    z-index: 1;
+    pointer-events: none;
   }
   #hero-1295 .cs-background img {
     position: absolute;
@@ -121,51 +189,40 @@
     left: 0;
     height: 100%;
     width: 100%;
-    /* Makes img tag act as a background image */
     object-fit: cover;
+    /* Mobile: anchor the car (lower-right of frame) to the visible centre */
+    object-position: 68% 70%;
   }
 }
 /* Tablet - 768px */
 @media only screen and (min-width: 48rem) {
-  #hero-1295 {
-    padding-bottom: 9.375rem;
-  }
-  #hero-1295 .cs-container {
-    justify-content: flex-start;
+  #hero-1295 .cs-button-group {
     flex-direction: row;
+    align-items: center;
+    gap: 0.875rem;
   }
-  #hero-1295 .cs-content {
-    text-align: left;
-    width: 60%;
-    align-items: flex-start;
-  }
-  #hero-1295 .cs-picture {
-    width: 50%;
-    position: absolute;
-    bottom: -9.4375rem;
-    right: -3.125rem;
-  }
-  #hero-1295 .cs-floater {
-    display: block;
-  }
-  #hero-1295 .cs-background {
-    overflow: hidden;
+  #hero-1295 .cs-background img {
+    object-position: 70% 65%;
   }
 }
 /* Desktop - 1024px */
 @media only screen and (min-width: 64rem) {
-  #hero-1295 .cs-floater {
-    right: clamp(45%, 50vw, 55%);
-    top: auto;
-    bottom: 0;
+  #hero-1295 {
+    padding: clamp(13rem, 22vw, 19rem) 1rem clamp(7rem, 13vw, 12rem);
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+  }
+  #hero-1295 .cs-background img {
+    object-position: center right;
   }
 }
 /* Large Desktop - 1600px (Parallax Effect) */
 @media only screen and (min-width: 100rem) {
   #hero-1295 .cs-background {
-    background: url("/assets/images/homepage-hero-image.jpg");
+    background: url("/assets/images/Golf%20R.jpg");
     background-size: cover;
-    background-position: center;
+    background-position: center right;
     background-repeat: no-repeat;
     background-attachment: fixed;
   }

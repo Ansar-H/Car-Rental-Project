@@ -1,0 +1,32 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "src/assets/images"
+public_folder: "/assets/images"
+
+collections:
+  - name: "fleet"
+    label: "Fleet Management"
+    folder: "src/content/fleet"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Car Name", name: "title", widget: "string", hint: "e.g. Mercedes-AMG C43" }
+      - { label: "Make", name: "make", widget: "string", hint: "e.g. Mercedes-AMG" }
+      - { label: "Model", name: "model", widget: "string", hint: "e.g. C43" }
+      - { label: "Year", name: "year", widget: "string", hint: "e.g. 2023" }
+      - { label: "Transmission", name: "transmission", widget: "select", options: ["Automatic", "Manual"] }
+      - { label: "Seats", name: "seats", widget: "string", hint: "e.g. 5" }
+      - { label: "Short Description", name: "description", widget: "text" }
+      - { label: "Car Photo", name: "image", widget: "image", required: false }
+      - { label: "Display Order", name: "order", widget: "number", default: 1, hint: "Lower number = shown first" }
+      - label: "Availability Status"
+        name: "availability"
+        widget: "select"
+        options:
+          - { label: "Available", value: "Available" }
+          - { label: "On Rent", value: "On Rent" }
+        default: "Available"
+      - { label: "Due Back Date", name: "due_back_date", widget: "string", required: false, hint: "Fill in when On Rent — e.g. 20 Jan 2025" }
+      - { label: "Tags", name: "tags", widget: "hidden", default: ["fleet"] }

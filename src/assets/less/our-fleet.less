@@ -13,7 +13,7 @@
     overflow: hidden;
     position: relative;
     z-index: 1;
-    background-color: #1a1a1a;
+    background-color: #0d1b2a;
     margin-bottom: -1px;
 
     .cs-container {
@@ -177,421 +177,6 @@
 }
 
 /*-- -------------------------- -->
-<---          Gallery          -->
-<--- -------------------------- -*/
-
-/* Mobile - 360px */
-@media only screen and (min-width: 0rem) {
-  #gallery-2250 {
-    padding: var(--sectionPadding);
-    background-color: #1a1a1a;
-    /* clips the svg wave from overflowing */
-    overflow: hidden;
-    position: relative;
-    z-index: 1;
-    margin-bottom: -1px;
-
-    .cs-text {
-      max-width: 110ch;
-    }
-
-    .cs-container {
-      width: 100%;
-      /* changes to 1840px at tablet */
-      max-width: (704/16rem);
-      margin: auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      /* 48px - 64px */
-      gap: clamp(3rem, 6vw, 4rem);
-    }
-
-    .cs-content {
-      /* set text align to left if content needs to be left aligned */
-      text-align: center;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      /* centers content horizontally, set to flex-start to left align */
-      align-items: center;
-    }
-
-    .cs-title {
-      max-width: 30ch;
-    }
-
-    .cs-card-group {
-      width: 100%;
-      /* changes to 100% at tablet */
-      max-width: (500/16rem);
-      margin: 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      /* 16px - 20px */
-      gap: clamp(1rem, 1.5vw, 1.25rem);
-    }
-
-    .cs-item {
-      text-align: left;
-      list-style: none;
-      width: 100%;
-      height: (280/16rem);
-      margin: 0;
-      /* prevents padding and border from affecting height and width */
-      box-sizing: border-box;
-      padding: 0;
-      /* clips the image corners */
-      overflow: hidden;
-      grid-column: span 12;
-      grid-row: span 1;
-      gap: (8/16rem);
-      position: relative;
-      border-radius: 12px;
-
-      &:hover,
-      &:focus-within {
-        .cs-h3 {
-          transform: translateY(0);
-        }
-
-        .cs-fake-link {
-          height: auto;
-          opacity: 1;
-          transform: translateY(0);
-        }
-
-        .cs-background {
-          &:before {
-            height: 180%;
-          }
-          img {
-            opacity: 0.5;
-            transform: scale(1.1);
-          }
-        }
-      }
-    }
-
-    .cs-link {
-      text-decoration: none;
-      height: 100%;
-      padding: (16/16rem);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      align-items: flex-start;
-    }
-
-    .cs-wrapper {
-      width: 100%;
-      overflow: hidden;
-      color: var(--primary);
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: (4/16rem);
-    }
-
-    .cs-header {
-      background-color: var(--primary);
-      color: #1a1a1a;
-      font-size: 0.75rem;
-      padding: 4px 8px;
-      border-radius: 4px;
-      margin: 0 0 4px 0;
-      z-index: 15;
-      position: absolute;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-      border: 1px solid #1a1a1a;
-      right: 12px;
-      min-width: 110px; /* Add this line to set consistent width */
-      text-align: center;
-
-      /* Daily rate - top position */
-      &:nth-of-type(1) {
-        top: 12px;
-      }
-
-      /* Weekend rate - middle position */
-      &:nth-of-type(2) {
-        top: 46px; /* 12px + ~30px for badge height and spacing */
-      }
-
-      /* Weekly rate - bottom position */
-      &:nth-of-type(3) {
-        top: 80px; /* 42px + ~30px for badge height and spacing */
-      }
-    }
-
-    .cs-h3 {
-      /* 20px - 25px */
-      font-size: clamp(1.25rem, 2vw, 2.4375rem);
-      font-weight: 700;
-      line-height: 1.2em;
-      text-align: inherit;
-      text-decoration: none;
-      width: 100%;
-      margin: 0;
-      padding-right: (60/16rem);
-      color: var(--bodyTextColorWhite);
-      display: flex;
-      justify-content: space-between;
-      position: relative;
-    }
-
-    .cs-icon {
-      /* 40px - 64px */
-      width: clamp(2.5rem, 4vw, 4rem);
-      height: auto;
-      display: block;
-      position: absolute;
-      bottom: (0/16rem);
-      right: (0/16rem);
-      transition: transform 0.3s;
-    }
-
-    .cs-background {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      background-color: #000;
-      display: block;
-      position: absolute;
-      top: 0;
-      left: 0;
-      z-index: -1;
-
-      &:before {
-        /* gradient overlay */
-        content: "";
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(
-          0deg,
-          rgba(0, 0, 0, 0.72) 14.59%,
-          rgba(0, 0, 0, 0) 43.18%
-        );
-        opacity: 1;
-        display: block;
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        z-index: 10;
-        transition: height 0.3s;
-      }
-
-      img {
-        width: 100%;
-        height: 100%;
-        /* Makes img tag act as a background image */
-        object-fit: cover;
-        position: absolute;
-        z-index: -1;
-        transition: transform 0.6s, opacity 0.3s;
-      }
-    }
-  }
-}
-
-/* Tablet - 768px */
-@media only screen and (min-width: 48rem) {
-  #gallery-2250 {
-    .cs-container {
-      max-width: (1840/16rem);
-    }
-
-    .cs-card-group {
-      max-width: 100%;
-      /* 60px - 100px, same amount as the top value to offset it */
-      margin-bottom: clamp(3.75rem, 6vw, 6.25rem);
-      grid-template-rows: 1fr;
-    }
-
-    .cs-item {
-      /* 280px - 440px */
-      min-height: clamp(17.5rem, 35vw, 27.5rem);
-      grid-column: span 4;
-
-      &.cs-shift {
-        position: relative;
-        /* 60px - 100px */
-        top: clamp(3.75rem, 6vw, 6.25rem);
-      }
-    }
-    .cs-header {
-      position: static; /* Reset to static positioning */
-      background-color: transparent;
-      color: var(--primary);
-      box-shadow: none;
-      margin: 0;
-      padding: 0;
-      font-size: clamp(1rem, 2vw, 1.25rem);
-
-      /* Reset all the specific positioning */
-      &:nth-of-type(1),
-      &:nth-of-type(2),
-      &:nth-of-type(3) {
-        position: static;
-        top: auto;
-        right: auto;
-      }
-    }
-    .cs-wrapper {
-      opacity: 1; /* Make visible by default on desktop */
-    }
-    .cs-item:hover .cs-wrapper,
-    .cs-item:focus-within .cs-wrapper {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-}
-
-/* Tablet - 768px */
-@media only screen and (min-width: 48rem) {
-  #gallery-2250 {
-    .cs-item {
-      &:hover,
-      &:focus-within {
-        .cs-wrapper {
-          opacity: 1;
-          transform: translateY(0);
-        }
-
-        .cs-background {
-          &:before {
-            height: 180%;
-          }
-          img {
-            opacity: 0.5;
-            transform: scale(1.1);
-          }
-        }
-      }
-    }
-    .cs-wrapper {
-      opacity: 0;
-      transform: translateY(5rem);
-      transition: transform 0.3s, opacity 0.3s;
-    }
-  }
-}
-
-/*-- -------------------------- -->
-<---       Side By Side         -->
-<--- -------------------------- -*/
-
-/* Mobile - 360px */
-@media only screen and (min-width: 0rem) {
-  #RPsbs-1593,
-  #RPsbsr-1593 {
-    padding: var(--sectionPadding);
-    background-color: #1a1a1a;
-    margin-bottom: -1px;
-
-    .cs-container {
-      width: 100%;
-      /* changes to 1280px at desktop */
-      max-width: (550/16rem);
-      margin: auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      /* 48px - 64px */
-      gap: clamp(3rem, 6vw, 4rem);
-    }
-
-    .cs-content {
-      /* set text align to left if content needs to be left aligned */
-      text-align: left;
-      width: 100%;
-      max-width: (586/16rem);
-      display: flex;
-      flex-direction: column;
-      /* centers content horizontally, set to flex-start to left align */
-      align-items: flex-start;
-    }
-
-    .cs-text {
-      margin-bottom: (16/16rem);
-      &:last-of-type {
-        margin-bottom: (32/16rem);
-      }
-    }
-
-    .cs-image-group {
-      /* scales the whole group based on the view width size and stop when that vales equals .745em, resets at desktop */
-      font-size: ~"min(1.959vw, .745em)";
-      width: (630/16em);
-      /* we set a minimum height so it never gets smaller than this value */
-      min-height: (628/16em);
-      display: block;
-      position: relative;
-      z-index: 1;
-    }
-
-    .cs-picture {
-      position: absolute;
-
-      img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: left;
-        position: absolute;
-        top: 0;
-        left: 0;
-        border-radius: 12px;
-      }
-    }
-
-    .cs-picture1 {
-      /* the percentage heights allow them to be responsive to the height of the parent cs-image-group. On desktop, when the felxbox is set to aling-items: stretch, the cs-image group will stretch to fill the height of the parent container. So when you add more content to the cs-content group and make it taller, the cs-image group will get taller with it and every image will stretch with the parent, making this entire group responsive to the changing amounts of content next to it */
-      width: (413/16em);
-      height: 79.617834%;
-      top: 0;
-      left: 0;
-      z-index: -1;
-    }
-
-    .cs-picture2 {
-      width: (413/16em);
-      height: 44.585987%;
-      bottom: 0;
-      right: 0;
-      z-index: 10;
-    }
-  }
-}
-
-/* Tablet - 768px */
-@media only screen and (min-width: 48rem) {
-  #RPsbs-1593,
-  #RPsbsr-1593 {
-    .cs-container {
-      max-width: (1280/16rem);
-      flex-direction: row;
-      justify-content: space-between;
-      align-items: stretch;
-    }
-
-    .cs-content {
-      /* this padding sets a minimum gap between the top and bottom of the content div and the top and bottom of the cs-image-group */
-      padding: (60/16rem) 0;
-      /* while the cs-image-group will stretch to fill the height of the parent, this property will ensure that the cs-content group aligns itse;f in the center of the parent div instead of stretching */
-      align-self: center;
-    }
-
-    .cs-image-group {
-      font-size: ~"min(1.2vw, 1em)";
-      flex: none;
-    }
-  }
-}
-
-/*-- -------------------------- -->
 <---            CTA             -->
 <--- -------------------------- -*/
 
@@ -600,7 +185,7 @@
   #cta-51 {
     padding: var(--sectionPadding);
     position: relative;
-    background-color: #1a1a1a;
+    background-color: #0d1b2a;
     margin-bottom: -1px;
 
     .cs-container {
@@ -694,9 +279,175 @@
 @media only screen and (min-width: 64rem) {
   .cs-button-box {
     display: flex !important;
-    flex-direction: row !important; /* This is the key property to make buttons horizontal */
+    flex-direction: row !important;
     justify-content: center !important;
     gap: 1.5rem !important;
     padding: 1rem 3rem !important;
+  }
+}
+
+/*-- -------------------------- -->
+<---         Fleet Cards        -->
+<--- -------------------------- -*/
+
+/* Mobile - 360px */
+@media only screen and (min-width: 0rem) {
+  #fleet-1001 {
+    padding: var(--sectionPadding);
+    background-color: #0d1b2a;
+
+    .cs-container {
+      width: 100%;
+      max-width: (1280/16rem);
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(2rem, 4vw, 3rem);
+    }
+
+    .cs-content {
+      text-align: center;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cs-fleet-group {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: (32/16rem);
+    }
+
+    .cs-fleet-item {
+      list-style: none;
+      background-color: #162130;
+      border-radius: (12/16rem);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(30, 144, 255, 0.15);
+      transition: transform 0.3s, border-color 0.3s;
+
+      &:hover {
+        transform: translateY(-4px);
+        border-color: rgba(30, 144, 255, 0.4);
+      }
+    }
+
+    .cs-image-wrapper {
+      position: relative;
+      width: 100%;
+      height: (240/16rem);
+      overflow: hidden;
+      background-color: #0a1520;
+    }
+
+    .cs-car-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+
+    .cs-fleet-item:hover .cs-car-img {
+      transform: scale(1.03);
+    }
+
+    .cs-badge {
+      position: absolute;
+      top: (12/16rem);
+      right: (12/16rem);
+      padding: (6/16rem) (14/16rem);
+      border-radius: (20/16rem);
+      font-size: (13/16rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+
+      &.cs-badge--available {
+        background-color: #16a34a;
+        color: #fff;
+      }
+
+      &.cs-badge--on-rent {
+        background-color: #dc2626;
+        color: #fff;
+      }
+    }
+
+    .cs-fleet-content {
+      padding: (24/16rem);
+      display: flex;
+      flex-direction: column;
+      gap: (12/16rem);
+      flex: 1;
+    }
+
+    .cs-h3 {
+      font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+      font-weight: 700;
+      color: #fff;
+      margin: 0;
+    }
+
+    .cs-specs {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: (8/16rem);
+    }
+
+    .cs-spec {
+      font-size: (13/16rem);
+      font-weight: 600;
+      color: var(--primary);
+      background-color: rgba(30, 144, 255, 0.1);
+      border: 1px solid rgba(30, 144, 255, 0.25);
+      padding: (4/16rem) (10/16rem);
+      border-radius: (4/16rem);
+    }
+
+    .cs-fleet-text {
+      font-size: (15/16rem);
+      line-height: 1.6em;
+      color: #b0bec5;
+      flex: 1;
+      margin: 0;
+    }
+
+    .cs-due-back {
+      font-size: (14/16rem);
+      color: #ef4444;
+      margin: 0;
+      padding: (8/16rem) (12/16rem);
+      background-color: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      border-radius: (6/16rem);
+
+      .cs-due-label {
+        font-weight: 700;
+      }
+    }
+
+    .cs-button-solid {
+      align-self: flex-start;
+      margin-top: (8/16rem);
+    }
+  }
+}
+
+/* Tablet - 768px */
+@media only screen and (min-width: 48rem) {
+  #fleet-1001 {
+    .cs-fleet-group {
+      grid-template-columns: repeat(2, 1fr);
+    }
   }
 }

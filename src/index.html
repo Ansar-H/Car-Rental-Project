@@ -1,9 +1,9 @@
 ---
-title: "Southwest Prestige Hire | Luxury Vehicle Hire & Chauffeur Services UK"
-description: "Experience premium luxury vehicle hire and professional chauffeur services across the UK. Offering BMW, Audi, Mercedes and more for weddings, proms, corporate events and special occasions."
-preloadImg: "/assets/images/homepage-hero-image.jpg"
+title: "Performance Car Hire Bristol | Elite Rentals"
+description: "Performance car hire based in Bristol. Mercedes-AMG C43, Audi S3, Audi S5 and VW Golf R available for daily, weekend and weekly hire. Live availability, simple booking."
+preloadImg: "/assets/images/Golf%20R.jpg"
 permalink: "/"
-tags: "sitemap" # Sitemap will use all pages in content/, due to content.json. As index.html is not included in content/ we need to manually add the sitemap tag to this page (only).
+tags: "sitemap"
 eleventyNavigation:
   key: Home
   order: 100
@@ -12,14 +12,8 @@ eleventyNavigation:
 {% extends "layouts/base.html" %} {% block head %}
 <link rel="stylesheet" href="/assets/css/local.css" />
 <link rel="stylesheet" href="/assets/css/critical.css" />
-<!-- Add AOS CSS - this was missing -->
-<link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
 
-<!-- Script for Netlify Identity -->
-<script
-  defer
-  src="https://identity.netlify.com/v1/netlify-identity-widget.js"
-></script>
+<script defer src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 <script defer>
   if (window.netlifyIdentity) {
     window.netlifyIdentity.on("init", (user) => {
@@ -32,20 +26,6 @@ eleventyNavigation:
   }
 </script>
 
-<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    console.log("AOS object:", AOS);
-    AOS.init({
-      duration: 800,
-      easing: "ease-out",
-      once: true,
-      debug: true,
-    });
-  });
-</script>
-
-<!-- JSON Schema Markup -->
 <script type="application/ld+json">
   {
       "@context": "http://schema.org",
@@ -56,30 +36,12 @@ eleventyNavigation:
       {% if client.email %}"email": "{{ client.email }}",{% endif %}
       {% if client.address %}
           "address": {
-              "@type": "PostalAddress"{% if client.address.lineOne %},
-                  "streetAddress": "{{ client.address.lineOne }}{% if client.address.lineTwo %}, {{ client.address.lineTwo }}{% endif %}"
-              {% endif %}
-              {% if client.address.city %},
-                  "addressLocality": "{{ client.address.city }}"
-              {% endif %}
-              {% if client.address.state %},
-                  "addressRegion": "{{ client.address.state }}"
-              {% endif %}
-              {% if client.address.zip %},
-                  "postalCode": "{{ client.address.zip }}"
-              {% endif %}
-              {% if client.address.country %},
-                  "addressCountry": "{{ client.address.country }}"
-              {% endif %}
+              "@type": "PostalAddress"
+              {% if client.address.city %},"addressLocality": "{{ client.address.city }}"{% endif %}
+              {% if client.address.country %},"addressCountry": "{{ client.address.country }}"{% endif %}
           },
       {% endif %}
-      {% if client.domain and page.url %}"url": "{{ client.domain }}{{ page.url }}",{% endif %}
-      {% if client.socials %}
-          "sameAs": [{% for platform, url in client.socials %}
-                  {% if not loop.first %},{% endif %}
-                  "{{ url }}"
-              {% endfor %}]
-      {% endif %}
+      {% if client.domain and page.url %}"url": "{{ client.domain }}{{ page.url }}"{% endif %}
   }
 </script>
 {% endblock %} {% block body %}
@@ -91,518 +53,264 @@ eleventyNavigation:
 <section id="hero-1295">
   <div class="cs-container">
     <div class="cs-content">
-      <img
-        class="cs-crown"
-        src="/assets/images/crown-image.png"
-        alt="Crown icon"
-        width="150"
-        height="150"
-      />
-      <h1 class="cs-title">Southwest Prestige Hire</h1>
-      <p class="cs-text">Vehicle Hire & Chauffeur Services Across the UK</p>
-      <a href="/contact" class="cs-button-solid">Find A Car</a>
+      <div class="cs-live-badge">
+        <span class="cs-live-dot"></span>
+        Bristol — Live Availability
+      </div>
+      <h1 class="cs-title">Performance Hire.<br>Bristol-Based.</h1>
+      <p class="cs-text">
+        Premium performance vehicles available for daily, weekend and weekly
+        hire from Bristol. Browse the fleet, check live availability, and
+        get in touch to make a booking.
+      </p>
+      <div class="cs-button-group">
+        <a href="/our-fleet" class="cs-button-solid">View the Fleet</a>
+        <a href="/contact" class="cs-button-ghost">Book Now</a>
+      </div>
     </div>
   </div>
-
-  <!--Background Image, background image added in CSS at 1600px wide for parallax effect-->
   <picture class="cs-background">
-    <!--Mobile Image-->
-    <source
-      media="(max-width: 1023px)"
-      srcset="/assets/images/homepage-hero-image-m.jpg"
-    />
-    <!--Tablet and above Image-->
-    <source
-      media="(min-width: 1024px)"
-      srcset="/assets/images/homepage-hero-image.jpg"
-    />
+    <source media="(max-width: 1023px)" srcset="/assets/images/Golf%20R.jpg" />
+    <source media="(min-width: 1024px)" srcset="/assets/images/Golf%20R.jpg" />
     <img
-      loading="lazy"
+      loading="eager"
       decoding="async"
-      src="/assets/images/homepage-hero-image.jpg"
-      alt="Audi interior"
-      width="1280"
-      height="568"
+      src="/assets/images/Golf%20R.jpg"
+      alt="Volkswagen Golf R available for hire in Bristol"
+      width="1024"
+      height="683"
     />
   </picture>
 </section>
 
 <!-- ============================================ -->
-<!--             Side By Side Reverse             -->
+<!--               Marquee Strip                  -->
 <!-- ============================================ -->
 
-<section id="sbs-r-870">
-  <div class="cs-container">
-    <picture class="cs-picture" data-aos="fade-left" data-aos-delay="200">
-      <!--Mobile Image-->
-      <source
-        media="(max-width: 600px)"
-        srcset="/assets/images/lamborghini-urus-front.jpg"
-      />
-      <!--Tablet and above Image-->
-      <source
-        media="(min-width: 601px)"
-        srcset="/assets/images/lamborghini-urus-front.jpg"
-      />
-      <img
-        loading="lazy"
-        decoding="async"
-        src="/assets/images/lamborghini-urus-front.jpg"
-        alt="lamborghini urus"
-        width="630"
-        height="775"
-      />
-    </picture>
-    <div class="cs-content" data-aos="fade-right" data-aos-delay="200">
-      <span class="cs-topper">Luxury Vehicle Hire</span>
-      <h2 class="cs-title">Daily, Weekly & Weekend Hire</h2>
-      <p class="cs-text">
-        Southwest Prestige cars are available for daily, weekly & weekend hire.
-        We offer Chauffeur Services for Weddings, Proms, Events, Corporate &
-        Music Videos. Super Cars available upon request.
-      </p>
-      <p class="cs-text">
-        Experience the ultimate in luxury transportation with our meticulously
-        maintained fleet of premium vehicles. Whether you need transportation
-        for a special occasion or business travel, our professional service
-        ensures your journey is comfortable, stylish, and memorable.
-      </p>
-      <a href="/contact" class="cs-button-solid">Bookings</a>
-    </div>
+<div id="marquee-strip" aria-hidden="true">
+  <div class="cs-marquee-track">
+    <span class="cs-marquee-item">Bristol Based</span>
+    <span class="cs-marquee-sep">·</span>
+    <span class="cs-marquee-item">Mercedes-AMG C43</span>
+    <span class="cs-marquee-sep">·</span>
+    <span class="cs-marquee-item">Audi S3</span>
+    <span class="cs-marquee-sep">·</span>
+    <span class="cs-marquee-item">Audi S5</span>
+    <span class="cs-marquee-sep">·</span>
+    <span class="cs-marquee-item">VW Golf R</span>
+    <span class="cs-marquee-sep">·</span>
+    <span class="cs-marquee-item">Performance Hire</span>
+    <span class="cs-marquee-sep">·</span>
+    <span class="cs-marquee-item">Daily &amp; Weekend</span>
+    <span class="cs-marquee-sep">·</span>
+    <span class="cs-marquee-item">Weekly Hire</span>
+    <span class="cs-marquee-sep">·</span>
+    <span class="cs-marquee-item">Live Availability</span>
+    <span class="cs-marquee-sep">·</span>
+    <span class="cs-marquee-item">Simple Booking</span>
+    <span class="cs-marquee-sep">·</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="cs-marquee-item">Bristol Based</span>
+    <span class="cs-marquee-sep">·</span>
+    <span class="cs-marquee-item">Mercedes-AMG C43</span>
+    <span class="cs-marquee-sep">·</span>
+    <span class="cs-marquee-item">Audi S3</span>
+    <span class="cs-marquee-sep">·</span>
+    <span class="cs-marquee-item">Audi S5</span>
+    <span class="cs-marquee-sep">·</span>
+    <span class="cs-marquee-item">VW Golf R</span>
+    <span class="cs-marquee-sep">·</span>
+    <span class="cs-marquee-item">Performance Hire</span>
+    <span class="cs-marquee-sep">·</span>
+    <span class="cs-marquee-item">Daily &amp; Weekend</span>
+    <span class="cs-marquee-sep">·</span>
+    <span class="cs-marquee-item">Weekly Hire</span>
+    <span class="cs-marquee-sep">·</span>
+    <span class="cs-marquee-item">Live Availability</span>
+    <span class="cs-marquee-sep">·</span>
+    <span class="cs-marquee-item">Simple Booking</span>
+    <span class="cs-marquee-sep">·</span>
   </div>
-</section>
+</div>
 
 <!-- ============================================ -->
-<!--                  Services                    -->
+<!--               How It Works                   -->
 <!-- ============================================ -->
 
-<section id="services-2198">
+<section id="how-it-works">
   <div class="cs-container">
-    <div class="cs-content">
-      <span class="cs-topper">What We Do</span>
-      <h2 class="cs-title">Chauffeur & Hire Services</h2>
+    <div class="cs-content cs-fade-up">
+      <span class="cs-topper">Simple Process</span>
+      <h2 class="cs-title">Three Steps to the Keys</h2>
+      <p class="cs-text">
+        Browse the fleet, pick your car, and get in touch. We'll have your
+        booking confirmed quickly and arrange collection from Bristol.
+      </p>
     </div>
-    <ul class="cs-card-group">
-      <li class="cs-item">
-        <a class="cs-link">
-          <picture class="cs-picture">
-            <!--Mobile Image-->
-            <source
-              media="(max-width: 600px)"
-              srcset="/assets/images/chauffeur-hire-homepage.jpg"
-            />
-            <!--Tablet and above Image-->
-            <source
-              media="(min-width: 601px)"
-              srcset="/assets/images/chauffeur-hire-homepage.jpg"
-            />
-            <img
-              loading="lazy"
-              decoding="async"
-              src="/assets/images/chauffeur-hire-homepage.jpg"
-              alt="chauffeur"
-              width="413"
-              height="340"
-            />
-          </picture>
-          <div class="cs-flex">
-            <h3 class="cs-h3">Chauffeur Hire</h3>
-          </div>
-          <p class="cs-item-text">
-            Enjoy a new driving experience by taking the wheel of one of our
-            high-end vehicles. Whether it's a weekend getaway, a special
-            occasion or coporate.
-          </p>
-        </a>
+    <ul class="cs-step-group" data-stagger="120">
+      <li class="cs-step-item cs-fade-up">
+        <span class="cs-step-num">01</span>
+        <div class="cs-step-icon-wrap">
+          <img class="cs-step-icon" src="/assets/svgs/luxury.svg" alt="" aria-hidden="true" width="26" height="26" />
+        </div>
+        <h3 class="cs-step-h3">Check Live Availability</h3>
+        <p class="cs-step-text">
+          Browse the fleet page to see what's currently available. Availability
+          is updated in real time so you always have an accurate picture.
+        </p>
       </li>
-      <li class="cs-item">
-        <a class="cs-link">
-          <picture class="cs-picture">
-            <!--Mobile Image-->
-            <source
-              media="(max-width: 600px)"
-              srcset="/assets/images/wedding-homepage.jpg"
-            />
-            <!--Tablet and above Image-->
-            <source
-              media="(min-width: 601px)"
-              srcset="/assets/images/wedding-homepage.jpg"
-            />
-            <img
-              loading="lazy"
-              decoding="async"
-              src="/assets/images/wedding-homepage.jpg"
-              alt="wedding photography"
-              width="413"
-              height="340"
-            />
-          </picture>
-          <div class="cs-flex">
-            <h3 class="cs-h3">Weddings</h3>
-          </div>
-          <p class="cs-item-text">
-            Trust us to enhance the magic of your special day, offering not just
-            transportation but an experience of unparalleled reliability &
-            elegance.
-          </p>
-        </a>
+      <li class="cs-step-item cs-fade-up">
+        <span class="cs-step-num">02</span>
+        <div class="cs-step-icon-wrap">
+          <img class="cs-step-icon" src="/assets/svgs/support.svg" alt="" aria-hidden="true" width="26" height="26" />
+        </div>
+        <h3 class="cs-step-h3">Get in Touch</h3>
+        <p class="cs-step-text">
+          Contact us with your chosen vehicle and dates. We'll get back to you
+          promptly to confirm and arrange everything with you directly.
+        </p>
       </li>
-      <li class="cs-item">
-        <a class="cs-link">
-          <picture class="cs-picture">
-            <!--Mobile Image-->
-            <source
-              media="(max-width: 600px)"
-              srcset="/assets/images/prom-homepage.jpg"
-            />
-            <!--Tablet and above Image-->
-            <source
-              media="(min-width: 601px)"
-              srcset="/assets/images/prom-homepage.jpg"
-            />
-            <img
-              loading="lazy"
-              decoding="async"
-              src="/assets/images/prom-homepage.jpg"
-              alt="prom"
-              width="413"
-              height="340"
-            />
-          </picture>
-          <div class="cs-flex">
-            <h3 class="cs-h3">Proms</h3>
-          </div>
-          <p class="cs-item-text">
-            In a night of glamour and sophistication with friends,
-            treat yourself to luxury transportation to help make your prom night
-            extra special to remember.
-          </p>
-        </a>
+      <li class="cs-step-item cs-fade-up">
+        <span class="cs-step-num">03</span>
+        <div class="cs-step-icon-wrap">
+          <img class="cs-step-icon" src="/assets/svgs/car-key.svg" alt="" aria-hidden="true" width="26" height="26" />
+        </div>
+        <h3 class="cs-step-h3">Collect &amp; Drive</h3>
+        <p class="cs-step-text">
+          Pick up from Bristol at a time that suits you. Your vehicle will be
+          clean, fuelled and ready to go.
+        </p>
       </li>
     </ul>
   </div>
 </section>
 
 <!-- ============================================ -->
-<!--                Side By Side                  -->
+<!--               Fleet Preview                  -->
 <!-- ============================================ -->
 
-<section id="sbs-2291">
+<section id="fleet-preview">
   <div class="cs-container">
-    <!-- Left Content Section-->
-    <div class="cs-content">
-      <span class="cs-topper">Premium Service</span>
-      <h2 class="cs-title">Luxury Chauffeur Services</h2>
+    <div class="cs-content cs-fade-up">
+      <span class="cs-topper">The Fleet</span>
+      <h2 class="cs-title">Performance Vehicles. Properly Maintained.</h2>
       <p class="cs-text">
-        Experience the epitome of luxury travel with our professional chauffeur
-        services. We provide exceptional airport transfers from Bristol to
-        London, corporate travel solutions, and special event transportation
-        throughout the UK. Our experienced chauffeurs ensure a smooth,
-        sophisticated journey in any of our premium vehicles.
+        Our fleet is serviced and prepared before every hire. Browse below
+        and enquire about the vehicle you're interested in.
       </p>
-      <p class="cs-text">
-        From Mercedes and BMW executive sedans to Range Rovers and supercars,
-        our entire fleet is available with professional drivers. Enjoy the
-        luxury without the stress of driving yourself.
-      </p>
-      <div class="cs-features">
-        <h3 class="cs-h3">Key Features:</h3>
-        <ul class="cs-ul">
-          <li class="cs-li">
-            Nationwide airport transfers with flight monitoring
-          </li>
-          <li class="cs-li">Corporate events and executive business travel</li>
-          <li class="cs-li">Wedding and special occasion transport services</li>
-          <li class="cs-li">
-            Hourly and daily chauffeur hire options available
-          </li>
-        </ul>
-      </div>
-      <a
-        class="cs-button-solid"
-        aria-label="learn more about our programs"
-        href="/contact"
-        >Request A Quote</a
-      >
     </div>
-    <!-- Right Image Section -->
-    <div class="cs-image-group">
-      <!--Image-->
-      <picture class="cs-picture">
-        <source
-          media="(max-width: 600px)"
-          srcset="/assets/images/chauffeur-services.jpg"
-        />
-        <source
-          media="(min-width: 601px)"
-          srcset="/assets/images/chauffeur-services.jpg"
-        />
-        <img
-          loading="lazy"
-          decoding="async"
-          src="/assets/images/chauffeur-services.jpg"
-          alt="meeting"
-          width="630"
-          height="630"
-          aria-hidden="true"
-        />
-      </picture>
-    </div>
+    <ul class="cs-cars-group" data-stagger="150">
+      {% for car in collections.fleet | sort(false, false, 'data.order') %}
+      <li class="cs-car-card cs-fade-up">
+        <div class="cs-car-image-wrap">
+          <img
+            class="cs-car-img"
+            src="{{ car.data.image if car.data.image else '/assets/images/homepage-hero-image.jpg' }}"
+            alt="{{ car.data.title }}"
+            loading="lazy"
+            decoding="async"
+            width="480"
+            height="320"
+          />
+          <span class="cs-avail-badge {% if car.data.availability == 'Available' %}available{% else %}on-rent{% endif %}">
+            {{ car.data.availability }}
+          </span>
+        </div>
+        <div class="cs-car-body">
+          <h3 class="cs-car-name">{{ car.data.title }}</h3>
+          <ul class="cs-car-specs">
+            <li class="cs-car-spec">{{ car.data.year }}</li>
+            <li class="cs-car-spec">{{ car.data.transmission }}</li>
+            <li class="cs-car-spec">{{ car.data.seats }} Seats</li>
+          </ul>
+          <p class="cs-car-desc">{{ car.data.description }}</p>
+          {% if car.data.availability != 'Available' and car.data.due_back_date %}
+          <p class="cs-car-due"><strong>Due Back:</strong> {{ car.data.due_back_date }}</p>
+          {% endif %}
+          <a href="/contact" class="cs-button-solid">Enquire Now</a>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    <a href="/our-fleet" class="cs-view-all">View Full Fleet</a>
   </div>
 </section>
 
 <!-- ============================================ -->
-<!--                  Side By Side                -->
+<!--               Why Choose Us                  -->
 <!-- ============================================ -->
 
-<section id="sbs-2295">
+<section id="why-us">
   <div class="cs-container">
-    <div class="cs-image-group">
-      <!--Main Image-->
-      <div class="cs-picture-wrapper1">
-        <picture class="cs-picture cs-picture1">
-          <!--Mobile Image-->
-          <source
-            media="(max-width: 600px)"
-            srcset="/assets/images/bmw-m5-back.jpg"
-          />
-          <!--Tablet and above Image-->
-          <source
-            media="(min-width: 601px)"
-            srcset="/assets/images/bmw-m5-back.jpg"
-          />
-          <img
-            loading="lazy"
-            decoding="async"
-            src="/assets/images/bmw-m5-back.jpg"
-            alt="bmw m5"
-            width="272"
-            height="337"
-          />
-        </picture>
-      </div>
-      <!--Small Image-->
-      <div class="cs-picture-wrapper2">
-        <picture class="cs-picture cs-picture2">
-          <!--Mobile Image-->
-          <source
-            media="(max-width: 600px)"
-            srcset="/assets/images/bmw-m5-front.jpg"
-          />
-          <!--Tablet and above Image-->
-          <source
-            media="(min-width: 601px)"
-            srcset="/assets/images/bmw-m5-front.jpg"
-          />
-          <img
-            loading="lazy"
-            decoding="async"
-            src="/assets/images/bmw-m5-front.jpg"
-            alt="bmw m5"
-            width="243"
-            height="367"
-          />
-        </picture>
-      </div>
+    <div class="cs-left-col cs-fade-up">
+      <span class="cs-topper">Why Us</span>
+      <h2 class="cs-title">Bristol-Based. Straightforward.</h2>
+      <p class="cs-text">A Bristol-based performance hire operation with a carefully chosen fleet, transparent availability and a personal service from start to finish.</p>
+      <a href="/about" class="cs-button-solid cs-why-cta">About Us</a>
     </div>
-    <div class="cs-content">
-      <span class="cs-topper">Luxury Vehicle</span>
-      <h2 class="cs-title">BMW M5 Competition</h2>
-      <p class="cs-text">
-        Experience the perfect balance of luxury sedan comfort and supercar
-        performance with our BMW M5. This high-performance vehicle delivers
-        exceptional driving dynamics while maintaining the refinement expected
-        from a premium executive car.
-      </p>
-      <ul class="cs-ul">
-        <li class="cs-li">4.4L twin-turbo V8 engine with 617 horsepower</li>
-        <li class="cs-li">0-60 mph in just 3.1 seconds</li>
-        <li class="cs-li">
-          M xDrive all-wheel drive system with selectable rear-wheel drive mode
-        </li>
-        <li class="cs-li">8-speed M Steptronic transmission</li>
-        <li class="cs-li">
-          Adaptive M suspension with specific Competition tuning
-        </li>
-        <li class="cs-li">Premium Merino leather interior</li>
-      </ul>
-      <a href="/contact" class="cs-button-solid">Book It!</a>
-    </div>
+    <ul class="cs-feature-group" data-stagger="80">
+      <li class="cs-feature-item cs-fade-up">
+        <div class="cs-feature-icon-wrap">
+          <img class="cs-feature-icon" src="/assets/svgs/nationwide.svg" alt="" aria-hidden="true" width="26" height="26" />
+        </div>
+        <h3 class="cs-feature-h3">Live Availability</h3>
+        <p class="cs-feature-text">
+          Our fleet page is kept up to date in real time, so you always have
+          an accurate picture of what's currently available.
+        </p>
+      </li>
+      <li class="cs-feature-item cs-fade-up">
+        <div class="cs-feature-icon-wrap">
+          <img class="cs-feature-icon" src="/assets/svgs/support.svg" alt="" aria-hidden="true" width="26" height="26" />
+        </div>
+        <h3 class="cs-feature-h3">Personal Service</h3>
+        <p class="cs-feature-text">
+          Get in touch and speak to us directly. We handle every booking
+          personally and stay in touch throughout your hire.
+        </p>
+      </li>
+      <li class="cs-feature-item cs-fade-up">
+        <div class="cs-feature-icon-wrap">
+          <img class="cs-feature-icon" src="/assets/svgs/luxury.svg" alt="" aria-hidden="true" width="26" height="26" />
+        </div>
+        <h3 class="cs-feature-h3">Prepared for Every Hire</h3>
+        <p class="cs-feature-text">
+          Every vehicle goes out serviced, valeted and fuelled. Consistent
+          standards on every hire, without exception.
+        </p>
+      </li>
+      <li class="cs-feature-item cs-fade-up">
+        <div class="cs-feature-icon-wrap">
+          <img class="cs-feature-icon" src="/assets/svgs/car-key.svg" alt="" aria-hidden="true" width="26" height="26" />
+        </div>
+        <h3 class="cs-feature-h3">Flexible Hire Options</h3>
+        <p class="cs-feature-text">
+          Daily, weekend and weekly hire available. Collect from Bristol and
+          take the vehicle wherever you need.
+        </p>
+      </li>
+    </ul>
   </div>
 </section>
 
 <!-- ============================================ -->
-<!--                  Side By Side                -->
-<!-- ============================================ -->
-
-<section id="sbs-2296">
-  <div class="cs-container">
-    <div class="cs-image-group">
-      <!--Main Image-->
-      <div class="cs-picture-wrapper1">
-        <picture class="cs-picture cs-picture1">
-          <!--Mobile Image-->
-          <source
-            media="(max-width: 600px)"
-            srcset="/assets/images/audi-rs3-back.jpg"
-          />
-          <!--Tablet and above Image-->
-          <source
-            media="(min-width: 601px)"
-            srcset="/assets/images/audi-rs3-back.jpg"
-          />
-          <img
-            loading="lazy"
-            decoding="async"
-            src="/assets/images/audi-rs3-back.jpg"
-            alt="audi rs3"
-            width="272"
-            height="337"
-          />
-        </picture>
-      </div>
-      <!--Small Image-->
-      <div class="cs-picture-wrapper2">
-        <picture class="cs-picture cs-picture2">
-          <!--Mobile Image-->
-          <source
-            media="(max-width: 600px)"
-            srcset="/assets/images/audi-rs3-front.jpg"
-          />
-          <!--Tablet and above Image-->
-          <source
-            media="(min-width: 601px)"
-            srcset="/assets/images/audi-rs3-front.jpg"
-          />
-          <img
-            loading="lazy"
-            decoding="async"
-            src="/assets/images/audi-rs3-front.jpg"
-            alt="audi rs3"
-            width="243"
-            height="367"
-          />
-        </picture>
-      </div>
-    </div>
-    <div class="cs-content">
-      <span class="cs-topper">Luxury Vehicle</span>
-      <h2 class="cs-title">AUDI RS3 (Hyper) Hatch</h2>
-      <p class="cs-text">
-        Unleash the thrill of performance driving with the Audi RS3. This
-        high-performance hatch combines exhilarating power, cutting-edge
-        technology and sophisticated design with impressive everyday usability.
-      </p>
-
-      <ul class="cs-ul">
-        <li class="cs-li">
-          2.5 Litre 5 Cylinder Engine with 450bhp (Stage 1 Remap)
-        </li>
-        <li class="cs-li">0-60 mph in just 3.5 seconds</li>
-        <li class="cs-li">Quattro all-wheel drive system</li>
-        <li class="cs-li">7-speed S tronic dual-clutch transmission</li>
-        <li class="cs-li">RS sport suspension</li>
-        <li class="cs-li">Premium Nappa leather interior</li>
-      </ul>
-      <a href="/contact" class="cs-button-solid">Book It!</a>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================ -->
-<!--                  Side By Side                -->
-<!-- ============================================ -->
-
-<section id="sbs-2297">
-  <div class="cs-container">
-    <div class="cs-image-group">
-      <!--Main Image-->
-      <div class="cs-picture-wrapper1">
-        <picture class="cs-picture cs-picture1">
-          <!--Mobile Image-->
-          <source
-            media="(max-width: 600px)"
-            srcset="/assets/images/mercedes-cla-back.jpg"
-          />
-          <!--Tablet and above Image-->
-          <source
-            media="(min-width: 601px)"
-            srcset="/assets/images/mercedes-cla-back.jpg"
-          />
-          <img
-            loading="lazy"
-            decoding="async"
-            src="/assets/images/mercedes-cla-back.jpg"
-            alt="mercedes cla"
-            width="272"
-            height="337"
-          />
-        </picture>
-      </div>
-      <!--Small Image-->
-      <div class="cs-picture-wrapper2">
-        <picture class="cs-picture cs-picture2">
-          <!--Mobile Image-->
-          <source
-            media="(max-width: 600px)"
-            srcset="/assets/images/mercedes-cla-front.jpg"
-          />
-          <!--Tablet and above Image-->
-          <source
-            media="(min-width: 601px)"
-            srcset="/assets/images/mercedes-cla-front.jpg"
-          />
-          <img
-            loading="lazy"
-            decoding="async"
-            src="/assets/images/mercedes-cla-front.jpg"
-            alt="mercedes cla"
-            width="243"
-            height="367"
-          />
-        </picture>
-      </div>
-    </div>
-    <div class="cs-content">
-      <span class="cs-topper">Luxury Vehicle</span>
-      <h2 class="cs-title">Mercedes-Benz CLA45S AMG</h2>
-      <p class="cs-text">
-        Introducing the Mercedes-Benz CLA45S AMG - a sleek and powerful luxury
-        vehicle that combines performance, style and cutting-edge technology for
-        an unparalleled driving experience.
-      </p>
-
-      <ul class="cs-ul">
-        <li class="cs-li">2.0L Turbocharged engine with 416 horsepower</li>
-        <li class="cs-li">0-60 mph in just 4.0 seconds</li>
-        <li class="cs-li">4MATIC+ all-wheel drive system</li>
-        <li class="cs-li">8-speed dual-clutch transmission</li>
-        <li class="cs-li">AMG sport suspension system</li>
-        <li class="cs-li">Available for daily, weekly and weekend hire</li>
-      </ul>
-      <a href="/contact" class="cs-button-solid">Book It!</a>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================ -->
-<!--                     CTA                      -->
+<!--                Final CTA                     -->
 <!-- ============================================ -->
 
 <section id="cta-51">
   <div class="cs-container">
-    <div class="cs-content">
-      <span class="cs-topper">Get in Touch</span>
-      <h2 class="cs-title">Experience Luxury On Your Terms</h2>
+    <div class="cs-cta-text cs-fade-up">
+      <span class="cs-topper">Performance Car Hire, Bristol</span>
+      <h2 class="cs-title">Ready to Book?</h2>
       <p class="cs-text">
-        Book our premium vehicles today and enjoy exceptional luxury car hire
-        throughout the UK. Daily, weekly, and chauffeur services available
-        nationwide.
+        Browse the fleet for current availability and get in touch to
+        make a booking. We'll have everything arranged with you directly.
       </p>
-      <div class="cs-button-box">
-        <a href="/about" class="cs-button-solid">About Us</a>
-        <a href="/our-fleet" class="cs-button-solid">Our Fleet</a>
-        <a href="/contact" class="cs-button-solid">Contact Us</a>
+    </div>
+    <div class="cs-cta-actions cs-fade-up">
+      <div class="cs-button-group">
+        <a href="/our-fleet" class="cs-button-solid">View the Fleet</a>
+        <a href="/contact" class="cs-button-ghost">Contact Us</a>
       </div>
     </div>
   </div>

@@ -7,10 +7,10 @@
 @media only screen and (min-width: 0rem) {
   // Website colors
   :root {
-    --primary: #eda708;
-    --primaryLight: #ffba43;
-    --secondary: #ffba43;
-    --secondaryLight: #ffba43;
+    --primary: #c8c5bc;
+    --primaryLight: #dedad3;
+    --secondary: #c8c5bc;
+    --secondaryLight: #dedad3;
     --headerColor: #fff;
     --bodyTextColor: #f7f7f7;
     --bodyTextColorWhite: #fafbfc;
@@ -42,14 +42,20 @@
     letter-spacing: 0.1em;
     font-weight: 700;
     color: var(--primary);
-    margin-bottom: 0.25rem;
-    display: block;
+    margin-bottom: (16/16rem);
+    display: inline-flex;
+    align-items: center;
+    padding: (5/16rem) (14/16rem);
+    background: rgba(200, 197, 188, 0.1);
+    border: 1px solid rgba(200, 197, 188, 0.2);
+    border-radius: (100/16rem);
   }
 
   .cs-title {
     font-size: var(--headerFontSize);
     font-weight: 900;
-    line-height: 1.2em;
+    line-height: 1.15em;
+    letter-spacing: -0.025em;
     text-align: inherit;
     max-width: 43.75rem;
     margin: 0 0 1rem 0;
@@ -81,23 +87,21 @@
   .cs-button-solid {
     font-size: (16/16rem);
     text-align: center;
-    /* 46px - 56px */
     line-height: clamp(2.875rem, 5.5vw, 3.5rem);
-    width: (180/16rem);
+    min-width: (160/16rem);
+    padding: 0 (28/16rem);
     text-decoration: none;
     font-weight: 700;
-    /* clips corners of the before element */
     overflow: hidden;
     margin: 0;
-    color: var(--primary);
-    padding: 0;
-    background-color: #1a1a1a;
-    border-radius: 30px;
-    border: 2px solid var(--primary);
+    color: #0d0f12;
+    background-color: var(--primary);
+    border-radius: (8/16rem);
+    border: none;
     display: inline-block;
     position: relative;
     z-index: 1;
-    transition: color 0.3s;
+    transition: background-color 0.3s, box-shadow 0.3s, transform 0.2s;
 
     &:before {
       content: "";
@@ -105,8 +109,7 @@
       display: block;
       height: 100%;
       width: 0%;
-      background: #000;
-      opacity: 1;
+      background: rgba(255, 255, 255, 0.15);
       top: 0;
       left: 0;
       z-index: -1;
@@ -114,10 +117,35 @@
     }
 
     &:hover {
-      color: #fff;
+      box-shadow: 0 0 28px rgba(200, 197, 188, 0.3);
+      transform: translateY(-2px);
+
       &:before {
         width: 100%;
       }
+    }
+  }
+
+  .cs-button-ghost {
+    font-size: (16/16rem);
+    text-align: center;
+    line-height: clamp(2.875rem, 5.5vw, 3.5rem);
+    min-width: (160/16rem);
+    padding: 0 (28/16rem);
+    text-decoration: none;
+    font-weight: 700;
+    margin: 0;
+    color: #fff;
+    background-color: transparent;
+    border-radius: (8/16rem);
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    display: inline-block;
+    transition: border-color 0.3s, background-color 0.3s, transform 0.2s;
+
+    &:hover {
+      border-color: rgba(255, 255, 255, 0.85);
+      background-color: rgba(255, 255, 255, 0.08);
+      transform: translateY(-2px);
     }
   }
 
@@ -243,7 +271,7 @@
     margin: 0;
     overflow-x: hidden;
     padding: 0;
-    font-family: "Roboto", Arial, sans-serif;
+    font-family: "Outfit", "Roboto", Arial, sans-serif;
     font-size: 100%;
     color: var(--bodyTextColor);
   }
@@ -379,13 +407,22 @@ html {
 
   #cs-navigation {
     width: 100%;
-    padding: (20/16rem) (16/16rem);
-    /* prevents padding and border from affecting height and width */
+    padding: (14/16rem) (16/16rem);
     box-sizing: border-box;
-    background-color: #1a1a1a;
-    box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+    background: linear-gradient(to bottom, rgba(8, 8, 12, 0.92), rgba(10, 10, 14, 0.78));
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    border-bottom: 1px solid rgba(200, 197, 188, 0.08);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    transition: background 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     position: fixed;
     z-index: 10000;
+
+    &.cs-scrolled {
+      background: linear-gradient(to bottom, rgba(6, 6, 10, 0.98), rgba(8, 8, 12, 0.94));
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      border-bottom-color: rgba(200, 197, 188, 0.14);
+    }
 
     &:before {
       content: "";
@@ -426,27 +463,79 @@ html {
       display: flex;
       justify-content: flex-end;
       align-items: center;
+      gap: (12/16rem);
     }
 
     .cs-logo {
-      width: 70%;
-      max-width: (220/16rem);
-      height: 100%;
+      width: auto;
+      max-width: none;
+      height: auto;
       margin: 0 auto 0 0;
       padding: 0;
-      /* prevents padding and border from affecting height and width */
       box-sizing: border-box;
-      display: flex;
-      justify-content: center;
+      display: inline-flex;
       align-items: center;
+      gap: (10/16rem);
+      text-decoration: none;
       z-index: 10;
+    }
 
-      img {
-        width: 100%;
-        height: 100%;
-        /* ensures the image never overflows the container. It stays contained within it's width and height and expands to fill it then stops once it reaches an edge */
-        object-fit: contain;
+    .cs-logo-mark {
+      position: relative;
+      width: (34/16rem);
+      height: (34/16rem);
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 60%), #14141a;
+      border: 1px solid rgba(200, 197, 188, 0.18);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .cs-logo-mark-letter {
+      font-family: "Outfit", sans-serif;
+      font-size: (14/16rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+      line-height: 1;
+      margin-top: 1px;
+    }
+
+    .cs-logo-mark-ring {
+      position: absolute;
+      inset: -2px;
+      border-radius: 50%;
+      border: 1px solid rgba(200, 197, 188, 0.08);
+      pointer-events: none;
+    }
+
+    .cs-logo-lockup {
+      display: inline-flex;
+      flex-direction: column;
+      gap: (1/16rem);
+      line-height: 1;
+    }
+
+    .cs-logo-wordmark {
+      font-family: "Outfit", sans-serif;
+      font-size: (17/16rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #fafbfc;
+      line-height: 1.05;
+
+      em {
+        font-style: normal;
+        font-weight: 400;
+        color: rgba(250, 251, 252, 0.65);
       }
+    }
+
+    .cs-logo-subline {
+      display: none;
     }
 
     .cs-toggle {
@@ -526,7 +615,9 @@ html {
       height: auto;
       padding-bottom: (48/20em);
       opacity: 0;
-      background-color: #1a1a1a;
+      background-color: rgba(8, 8, 12, 0.99);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       box-shadow: inset rgba(0, 0, 0, 0.2) 0px 8px 24px;
       overflow: hidden;
       position: absolute;
@@ -550,7 +641,7 @@ html {
       flex-direction: column;
       align-items: center;
       gap: (20/16rem);
-      background-color: #1a1a1a;
+      background-color: transparent;
     }
 
     .cs-li {
@@ -623,6 +714,19 @@ html {
       }
     }
 
+    .cs-logo-text {
+      font-size: (20/16rem);
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+
+      em {
+        font-style: normal;
+        color: var(--primary);
+      }
+    }
+
     .cs-button-solid {
       display: none;
     }
@@ -637,18 +741,27 @@ html {
 @media only screen and (min-width: 64rem) {
   #cs-navigation {
     width: 100%;
-    padding: 0 (16/16rem);
-    /* prevents padding and border from affecting height and width */
+    padding: 0 (24/16rem);
     box-sizing: border-box;
-    background-color: #1a1a1a;
+    background: linear-gradient(to bottom, rgba(8, 8, 12, 0.85), rgba(10, 10, 14, 0.7));
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    border-bottom: 1px solid rgba(200, 197, 188, 0.08);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    transition: background 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), padding 0.3s ease;
     position: fixed;
     z-index: 10000;
 
+    &.cs-scrolled {
+      background: linear-gradient(to bottom, rgba(6, 6, 10, 0.98), rgba(8, 8, 12, 0.94));
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      border-bottom-color: rgba(200, 197, 188, 0.14);
+    }
+
     .cs-container {
       width: 100%;
-      /* same height as the cs-ul-wrapper */
-      height: (93/16rem);
-      max-width: (1280/16rem);
+      height: (84/16rem);
+      max-width: (1320/16rem);
       margin: auto;
       display: flex;
       justify-content: flex-end;
@@ -662,31 +775,115 @@ html {
     }
 
     .cs-logo {
-      width: 18.4%;
-      max-width: (350/16rem);
-      height: (32/16rem);
-      /* margin-right auto pushes everything away from it to the right */
+      width: auto;
+      max-width: none;
+      height: auto;
       margin: 0 auto 0 0;
-      padding: 0;
-      display: flex;
-      justify-content: center;
+      padding: (6/16rem) (14/16rem) (6/16rem) (6/16rem);
+      border-radius: 999px;
+      display: inline-flex;
       align-items: center;
+      gap: (12/16rem);
+      text-decoration: none;
       z-index: 100;
+      transition: background 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 
-      img {
-        width: 100%;
-        height: 100%;
-        /* ensures the image never overflows the container. It stays contained within it's width and height and expands to fill it then stops once it reaches an edge */
-        object-fit: contain;
+      &:hover {
+        background: rgba(255, 255, 255, 0.03);
+
+        .cs-logo-mark {
+          border-color: rgba(200, 197, 188, 0.35);
+        }
       }
     }
 
+    .cs-logo-mark {
+      position: relative;
+      width: (40/16rem);
+      height: (40/16rem);
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 60%), #14141a;
+      border: 1px solid rgba(200, 197, 188, 0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 6px 18px rgba(0, 0, 0, 0.5);
+      transition: border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cs-logo-mark-letter {
+      font-family: "Outfit", sans-serif;
+      font-size: (17/16rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+      line-height: 1;
+      margin-top: 1px;
+    }
+
+    .cs-logo-mark-ring {
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 1px solid rgba(200, 197, 188, 0.1);
+      pointer-events: none;
+    }
+
+    .cs-logo-lockup {
+      display: inline-flex;
+      flex-direction: column;
+      gap: (3/16rem);
+      line-height: 1;
+    }
+
+    .cs-logo-wordmark {
+      font-family: "Outfit", sans-serif;
+      font-size: (17/16rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #fafbfc;
+      line-height: 1.05;
+
+      em {
+        font-style: normal;
+        font-weight: 400;
+        color: rgba(250, 251, 252, 0.6);
+      }
+    }
+
+    .cs-logo-subline {
+      font-size: (10/16rem);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: rgba(250, 251, 252, 0.5);
+      display: inline-flex;
+      align-items: center;
+      gap: (7/16rem);
+      line-height: 1;
+    }
+
+    .cs-logo-live {
+      width: (7/16rem);
+      height: (7/16rem);
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6);
+      animation: cs-nav-live-pulse 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      flex: none;
+    }
+
     .cs-ul-wrapper {
-      /* absolutely positioned to be dead center */
       position: absolute;
       left: 50%;
       top: 50%;
       transform: translate(-50%, -50%);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 999px;
+      padding: (5/16rem);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
     }
 
     .cs-ul {
@@ -696,76 +893,137 @@ html {
       display: flex;
       justify-content: flex-start;
       align-items: center;
-      /* 20px - 36px */
-      gap: clamp(1.25rem, 2.6vw, 2.25rem);
+      gap: (4/16rem);
     }
 
     .cs-li {
       list-style: none;
-      padding: (36/16rem) 0;
-      /* prevent flexbox from squishing it */
+      padding: 0;
       flex: none;
     }
 
     .cs-li-link {
-      /* 14px - 16px */
-      font-size: clamp(0.875rem, 0.6vw, 1rem);
-      line-height: 1.5em;
+      font-size: (13/16rem);
+      font-weight: 500;
+      line-height: 1;
       text-decoration: none;
       text-transform: uppercase;
+      letter-spacing: 0.12em;
       margin: 0;
-      color: var(--bodyTextColorWhite);
-      display: block;
+      color: rgba(250, 251, 252, 0.72);
+      display: inline-flex;
+      align-items: center;
+      gap: (7/16rem);
+      padding: (11/16rem) (17/16rem);
+      border-radius: 999px;
       position: relative;
-      transition: color 0.3s;
+      transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+      &:before {
+        content: "";
+        width: (4/16rem);
+        height: (4/16rem);
+        border-radius: 50%;
+        background: var(--primary);
+        opacity: 0;
+        transform: scale(0.4);
+        transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
 
       &:hover {
-        color: var(--primary);
+        color: #fafbfc;
+        background: rgba(255, 255, 255, 0.04);
       }
 
       &.cs-active {
-        color: var(--primary);
+        color: #fafbfc;
+        background: rgba(255, 255, 255, 0.06);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+        &:before {
+          opacity: 1;
+          transform: scale(1);
+        }
       }
     }
 
     .cs-button-solid {
-      font-size: (16/16rem);
-      /* 46px - 56px */
-      line-height: clamp(2.875em, 5.5vw, 3.5em);
+      font-size: (14/16rem);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1;
       text-decoration: none;
-      font-weight: 700;
       text-align: center;
       margin: 0;
-      color: #fff;
-      min-width: (150/16rem);
-      padding: 0 (32/16rem);
-      background-color: var(--primary);
-      display: inline-block;
+      color: #0a0a0e;
+      min-width: 0;
+      padding: (8/16rem) (8/16rem) (8/16rem) (20/16rem);
+      background: linear-gradient(180deg, #f4f1ea 0%, #c8c5bc 100%);
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: (10/16rem);
       position: relative;
       z-index: 1;
-      /* prevents padding from adding to the width */
+      overflow: hidden;
       box-sizing: border-box;
-      transition: color 0.3s;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset, 0 0 0 1px rgba(0, 0, 0, 0.06), 0 8px 24px -8px rgba(200, 197, 188, 0.45);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 
       &:before {
         content: "";
         position: absolute;
-        height: 100%;
-        width: 0%;
-        background: #fff;
-        opacity: 1;
-        top: 0;
-        left: 0;
-        z-index: -1;
-        transition: width 0.3s;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 60%);
+        opacity: 0;
+        transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        pointer-events: none;
       }
 
       &:hover {
-        color: #1a1a1a;
-        &:before {
-          width: 100%;
+        transform: translateY(-1px);
+        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 0 0 1px rgba(0, 0, 0, 0.06), 0 14px 32px -10px rgba(200, 197, 188, 0.55);
+
+        &:before { opacity: 1; }
+
+        .cs-button-icon {
+          transform: translate(2px, -2px) rotate(8deg);
         }
       }
+
+      &:active {
+        transform: translateY(0);
+      }
+    }
+
+    .cs-button-label {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cs-button-icon {
+      position: relative;
+      z-index: 1;
+      width: (26/16rem);
+      height: (26/16rem);
+      border-radius: 50%;
+      background: #0a0a0e;
+      color: #f4f1ea;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  }
+
+  @keyframes cs-nav-live-pulse {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.5);
+    }
+    50% {
+      box-shadow: 0 0 0 5px rgba(74, 222, 128, 0);
     }
   }
 }
@@ -780,7 +1038,7 @@ html {
     padding: var(--sectionPadding);
     /* 30px - 50px */
     padding-bottom: clamp(1.875rem, 5vw, 3.125rem);
-    background-color: #1a1a1a;
+    background-color: #0d1b2a;
     position: relative;
 
     .cs-wave {
@@ -830,7 +1088,7 @@ html {
     .cs-social-link {
       width: (32/16rem);
       height: (32/16rem);
-      background-color: #484848;
+      background-color: #1e3a5c;
       border-radius: 50%;
       display: flex;
       justify-content: center;
@@ -920,7 +1178,7 @@ html {
       /* 48px - 64px */
       margin: clamp(3rem, 7vw, 4rem) auto 0;
       padding-top: (24/16rem);
-      border-top: 1px solid #484848;
+      border-top: 1px solid #1e3a5c;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
@@ -1044,5 +1302,150 @@ html {
       top: auto;
       right: auto;
     }
+  }
+}
+
+/*-- -------------------------- -->
+<---      Animation Utilities   -->
+<--- -------------------------- -*/
+
+@keyframes cs-hero-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@media only screen and (min-width: 0rem) {
+  .cs-fade-up {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(4px);
+    transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+
+    &.cs-animated {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  }
+
+  .cs-fade-in {
+    opacity: 0;
+    transition: opacity 0.8s ease;
+
+    &.cs-animated {
+      opacity: 1;
+    }
+  }
+
+  .cs-slide-left {
+    opacity: 0;
+    transform: translateX(-28px);
+    transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+
+    &.cs-animated {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .cs-gradient-text {
+    background: linear-gradient(135deg, #ffffff 20%, #dedad3 80%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/*-- -------------------------- -->
+<---        Cursor Glow         -->
+<--- -------------------------- -*/
+#cs-cursor-glow {
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 197, 188, 0.04) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  will-change: transform;
+  mix-blend-mode: screen;
+}
+
+/*-- -------------------------- -->
+<---          Marquee           -->
+<--- -------------------------- -*/
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@media only screen and (min-width: 0rem) {
+  #marquee-strip {
+    width: 100%;
+    overflow: hidden;
+    padding: 0.75rem 0;
+    background: linear-gradient(90deg, #0a0c10 0%, #111520 50%, #0a0c10 100%);
+    border-top: 1px solid rgba(200, 197, 188, 0.1);
+    border-bottom: 1px solid rgba(200, 197, 188, 0.1);
+    position: relative;
+    z-index: 1;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 6rem;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    &::before {
+      left: 0;
+      background: linear-gradient(90deg, #0a0c10, transparent);
+    }
+
+    &::after {
+      right: 0;
+      background: linear-gradient(-90deg, #0a0c10, transparent);
+    }
+  }
+
+  .cs-marquee-track {
+    display: inline-flex;
+    white-space: nowrap;
+    animation: marquee-scroll 34s linear infinite;
+    will-change: transform;
+  }
+
+  .cs-marquee-item {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(200, 197, 188, 0.4);
+    padding: 0 0.75rem;
+  }
+
+  .cs-marquee-sep {
+    font-size: 0.75rem;
+    color: var(--primary);
+    opacity: 0.5;
+    padding: 0 0.25rem;
+    align-self: center;
   }
 }

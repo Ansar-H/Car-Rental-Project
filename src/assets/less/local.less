@@ -1,1117 +1,606 @@
 /*-- -------------------------- -->
-<---    Side By Side Reverse    -->
+<---         How It Works       -->
 <--- -------------------------- -*/
 
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
-  #sbs-r-870 {
+  #how-it-works {
     padding: var(--sectionPadding);
-    background-color: #1a1a1a;
-    margin-bottom: -1px;
+    background-color: #0d1015;
+    background-image: radial-gradient(rgba(200, 197, 188, 0.03) 1px, transparent 1px);
+    background-size: 36px 36px;
+    position: relative;
+    overflow: hidden;
+
+    &:before {
+      content: "";
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(
+        circle,
+        rgba(200, 197, 188, 0.07) 0%,
+        transparent 70%
+      );
+      border-radius: 50%;
+      top: -200px;
+      left: -150px;
+      pointer-events: none;
+    }
 
     .cs-container {
       width: 100%;
-      /* changes to 1280px at desktop */
-      max-width: (550/16rem);
+      max-width: (1280/16rem);
       margin: auto;
       display: flex;
       flex-direction: column;
       align-items: center;
-      /* 48px - 64px */
-      gap: clamp(3rem, 7vw, 4rem);
+      gap: clamp(2.5rem, 5vw, 3.5rem);
+      position: relative;
+      z-index: 1;
     }
 
     .cs-content {
-      /* set text align to left if content needs to be left aligned */
-      text-align: left;
+      text-align: center;
       width: 100%;
-      max-width: (542/16rem);
-      /* prevents padding from affecting width and height */
-      box-sizing: border-box;
       display: flex;
       flex-direction: column;
-      /* centers content horizontally, set to flex-start to left align */
-      align-items: flex-start;
+      align-items: center;
     }
 
-    .cs-title {
-      /* 17 characters wide including spaces */
-      max-width: 17ch;
-    }
-
-    .cs-text {
-      margin-bottom: (16/16rem);
-      &:last-of-type {
-        margin-bottom: (32/16rem);
-      }
-    }
-
-    .cs-picture {
-      display: block;
-      position: relative;
+    .cs-step-group {
       width: 100%;
-      max-width: (630/16rem);
-      /* 400px - 775px */
-      height: clamp(25rem, 70vw, 48.4375rem);
-      box-shadow: 0px 2.80579px 42.0868px rgba(0, 0, 0, 0.16);
-      /* 100px - 200px */
-      overflow: hidden;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: (20/16rem);
+    }
 
-      img {
-        border-radius: 30px;
-        border: 3px solid #eda708;
-        position: absolute;
-        top: 0;
-        left: 0;
-        height: 100%;
-        width: 100%;
-        object-fit: cover;
-        object-position: left center;
+    .cs-step-item {
+      list-style: none;
+      padding: 2rem 1.5rem 1.75rem;
+      background: linear-gradient(180deg, rgba(200, 197, 188, 0.05) 0%, rgba(28, 31, 38, 0.4) 100%);
+      border-radius: 0 0 (12/16rem) (12/16rem);
+      border: 1px solid rgba(200, 197, 188, 0.08);
+      border-top: 2px solid rgba(200, 197, 188, 0.4);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, box-shadow 0.3s;
+
+      &:hover {
+        transform: translateY(-6px);
+        border-color: rgba(200, 197, 188, 0.15);
+        border-top-color: var(--primary);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(200, 197, 188, 0.06);
       }
+    }
+
+    .cs-step-num {
+      font-size: 7rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--primary);
+      opacity: 0.06;
+      position: absolute;
+      top: -0.5rem;
+      right: 0.5rem;
+      letter-spacing: -0.06em;
+      pointer-events: none;
+    }
+
+    .cs-step-icon-wrap {
+      width: (48/16rem);
+      height: (48/16rem);
+      background-color: rgba(200, 197, 188, 0.08);
+      border: 1px solid rgba(200, 197, 188, 0.2);
+      border-radius: (10/16rem);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: (16/16rem);
+    }
+
+    .cs-step-icon {
+      width: (24/16rem);
+      height: (24/16rem);
+    }
+
+    .cs-step-h3 {
+      font-size: clamp(1.1rem, 2vw, 1.3rem);
+      font-weight: 700;
+      color: #fff;
+      margin: 0 0 (10/16rem) 0;
+    }
+
+    .cs-step-text {
+      font-size: (15/16rem);
+      line-height: 1.65em;
+      color: #8a8a84;
+      margin: 0;
     }
   }
 }
 
-/* Desktop - 1024px */
-@media only screen and (min-width: 64rem) {
-  #sbs-r-870 {
-    padding: var(--sectionPadding);
-
-    .cs-container {
-      flex-direction: row;
-      max-width: (1280/16rem);
-      justify-content: space-between;
-    }
-
-    .cs-content {
-      width: 53%;
-      /* reset the padding, add the section padding back to the section container */
-      padding: 0;
-      /* sends it to the left in the 1st position */
-      order: -1;
-    }
-
-    .cs-picture {
-      width: 47vw;
-      position: relative;
+/* Tablet - 768px */
+@media only screen and (min-width: 48rem) {
+  #how-it-works {
+    .cs-step-group {
+      grid-template-columns: repeat(3, 1fr);
     }
   }
 }
 
 /*-- -------------------------- -->
-<---          Services          -->
+<---        Fleet Preview       -->
 <--- -------------------------- -*/
 
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
-  #services-2198 {
+  #fleet-preview {
     padding: var(--sectionPadding);
-    background-color: #1a1a1a;
+    background-color: #0f1218;
     position: relative;
-    margin-bottom: -1px;
+    overflow: hidden;
+
+    &:after {
+      content: "";
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(
+        circle,
+        rgba(200, 197, 188, 0.05) 0%,
+        transparent 70%
+      );
+      border-radius: 50%;
+      bottom: -200px;
+      right: -200px;
+      pointer-events: none;
+    }
 
     .cs-container {
       width: 100%;
-      /* changes to 1280px at tablet */
-      max-width: (704/16rem);
+      max-width: (1280/16rem);
       margin: auto;
       display: flex;
       flex-direction: column;
       align-items: center;
-      /* 48px - 64px */
-      gap: clamp(3rem, 6vw, 4rem);
+      gap: clamp(2.5rem, 5vw, 3.5rem);
+      position: relative;
+      z-index: 1;
     }
 
     .cs-content {
-      /* set text align to left if content needs to be left aligned */
       text-align: center;
       width: 100%;
       display: flex;
       flex-direction: column;
-      /* centers content horizontally, set to flex-start to left align */
       align-items: center;
     }
 
-    .cs-title {
-      margin: 0;
-    }
-
-    .cs-card-group {
+    .cs-cars-group {
       width: 100%;
-      max-width: (400/16rem);
       margin: 0;
       padding: 0;
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      row-gap: (32/16rem);
+      display: flex;
+      flex-direction: column;
+      gap: (24/16rem);
     }
 
-    .cs-item {
+    .cs-car-card {
       list-style: none;
+      display: flex;
+      flex-direction: column;
+      background-color: #1c1f26;
+      border-radius: (12/16rem);
+      overflow: hidden;
+      border: 1px solid rgba(200, 197, 188, 0.1);
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+
+      &:hover {
+        transform: translateY(-4px);
+        border-color: rgba(200, 197, 188, 0.28);
+        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    .cs-car-image-wrap {
+      position: relative;
+      width: 100%;
+      height: (220/16rem);
+      overflow: hidden;
+      background-color: #0d1015;
+      flex: none;
+    }
+
+    .cs-car-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+
+    .cs-car-card:hover .cs-car-img {
+      transform: scale(1.04);
+    }
+
+    .cs-avail-badge {
+      position: absolute;
+      top: (12/16rem);
+      right: (12/16rem);
+      padding: (6/16rem) (14/16rem);
+      border-radius: (20/16rem);
+      font-size: (13/16rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+
+      &.available {
+        background-color: #16a34a;
+        color: #fff;
+      }
+
+      &.on-rent {
+        background-color: #dc2626;
+        color: #fff;
+      }
+    }
+
+    .cs-car-body {
+      padding: (24/16rem);
+      display: flex;
+      flex-direction: column;
+      gap: (12/16rem);
+      flex: 1;
+    }
+
+    .cs-car-name {
+      font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+      font-weight: 700;
+      color: #fff;
+      margin: 0;
+    }
+
+    .cs-car-specs {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: (8/16rem);
+    }
+
+    .cs-car-spec {
+      font-size: (13/16rem);
+      font-weight: 600;
+      color: var(--primary);
+      background-color: rgba(200, 197, 188, 0.08);
+      border: 1px solid rgba(200, 197, 188, 0.2);
+      padding: (4/16rem) (10/16rem);
+      border-radius: (4/16rem);
+    }
+
+    .cs-car-desc {
+      font-size: (15/16rem);
+      line-height: 1.65em;
+      color: #8a8a84;
+      margin: 0;
+    }
+
+    .cs-car-due {
+      font-size: (14/16rem);
+      color: #ef4444;
+      margin: 0;
+      padding: (8/16rem) (12/16rem);
+      background-color: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      border-radius: (6/16rem);
+    }
+
+    .cs-view-all {
+      font-size: (16/16rem);
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: (8/16rem);
+      letter-spacing: 0.01em;
+      transition: color 0.25s, gap 0.25s;
+
+      &:after {
+        content: "→";
+        transition: transform 0.25s;
+      }
+
+      &:hover {
+        color: var(--primaryLight);
+        gap: (14/16rem);
+
+        &:after {
+          transform: translateX(4px);
+        }
+      }
+    }
+  }
+}
+
+/* Tablet - 768px */
+@media only screen and (min-width: 48rem) {
+  #fleet-preview {
+    .cs-car-card {
+      flex-direction: row;
+    }
+
+    .cs-car-image-wrap {
+      width: (320/16rem);
+      height: auto;
+      min-height: (260/16rem);
+    }
+  }
+}
+
+/*-- -------------------------- -->
+<---         Why Choose Us      -->
+<--- -------------------------- -*/
+
+/* Mobile - 360px */
+@media only screen and (min-width: 0rem) {
+  #why-us {
+    padding: var(--sectionPadding);
+    background-color: #0d1015;
+    background-image: radial-gradient(rgba(30, 144, 255, 0.03) 1px, transparent 1px);
+    background-size: 36px 36px;
+    position: relative;
+    overflow: hidden;
+
+    &:before {
+      content: "";
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(
+        circle,
+        rgba(200, 197, 188, 0.07) 0%,
+        transparent 70%
+      );
+      border-radius: 50%;
+      top: -100px;
+      right: -150px;
+      pointer-events: none;
+    }
+
+    .cs-container {
+      width: 100%;
+      max-width: (1280/16rem);
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(2.5rem, 5vw, 3.5rem);
+      position: relative;
+      z-index: 1;
+    }
+
+    .cs-content {
+      text-align: center;
       width: 100%;
       display: flex;
       flex-direction: column;
-      grid-column: span 12;
+      align-items: center;
+    }
+
+    .cs-feature-group {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: (20/16rem);
+    }
+
+    .cs-feature-item {
+      list-style: none;
+      padding: (28/16rem) (24/16rem);
+      background-color: #1c1f26;
+      border-radius: (12/16rem);
+      border: 1px solid rgba(200, 197, 188, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: (12/16rem);
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
 
       &:hover {
-        .cs-picture {
-          &:before {
-            background-color: var(--primary);
-          }
-          img {
-            opacity: 0.3;
-          }
+        transform: translateY(-4px);
+        border-color: rgba(200, 197, 188, 0.28);
+        box-shadow: 0 0 40px rgba(200, 197, 188, 0.07), 0 12px 40px rgba(0, 0, 0, 0.3);
+
+        .cs-feature-icon-wrap {
+          background-color: rgba(200, 197, 188, 0.14);
+          box-shadow: 0 0 20px rgba(200, 197, 188, 0.25);
         }
       }
     }
 
-    .cs-link {
-      text-align: center;
-      text-decoration: none;
-      width: 100%;
-      height: 100%;
+    .cs-feature-icon-wrap {
+      width: (52/16rem);
+      height: (52/16rem);
+      background-color: rgba(200, 197, 188, 0.08);
+      border: 1px solid rgba(30, 144, 255, 0.2);
+      border-radius: (10/16rem);
       display: flex;
-      flex-direction: column;
       align-items: center;
-    }
-
-    .cs-picture {
-      width: 100%;
-      /* 240px - 340px */
-      height: clamp(18rem, 35vw, 25rem);
-      margin-bottom: (44/16rem);
-      background-color: #000;
-      display: flex;
       justify-content: center;
-      position: relative;
-      border-radius: 30px;
-      overflow: hidden;
-
-      &::before {
-        content: "";
-        width: 100%;
-        height: (20/16rem);
-        margin: 0 (32/16rem);
-        background-color: #e8e8e8;
-        display: block;
-        position: relative;
-        top: 100%;
-        bottom: 0;
-        z-index: 10;
-        transition: background-color 0.3s;
-      }
-
-      img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        position: absolute;
-        top: 0;
-        left: 0;
-        transition: transform 0.6s, opacity 0.3s;
-      }
+      transition: background-color 0.3s, box-shadow 0.3s;
     }
 
-    .cs-flex {
-      text-align: center;
-      display: flex;
-      justify-content: center;
-      align-items: flex-end;
+    .cs-feature-icon {
+      width: (26/16rem);
+      height: (26/16rem);
     }
 
-    .cs-number {
-      /* 49px - 72px */
-      font-size: (48/16rem);
-      font-weight: 900;
-      line-height: 1.2em;
-      text-align: inherit;
+    .cs-feature-h3 {
+      font-size: (1.1rem);
+      font-weight: 700;
+      color: #fff;
       margin: 0;
-      color: var(--primary);
-      opacity: 0.2;
+    }
+
+    .cs-feature-text {
+      font-size: (15/16rem);
+      line-height: 1.65em;
+      color: #8a8a84;
+      margin: 0;
+    }
+  }
+}
+
+/* Tablet - 768px */
+@media only screen and (min-width: 48rem) {
+  #why-us {
+    .cs-feature-group {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}
+
+/* Desktop - 1024px */
+@media only screen and (min-width: 64rem) {
+  #why-us {
+    .cs-container {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: clamp(3rem, 6vw, 5rem);
+    }
+
+    .cs-left-col {
+      width: 35%;
+      max-width: (360/16rem);
+      flex-shrink: 0;
+      position: sticky;
+      top: 7rem;
+      align-self: flex-start;
+    }
+
+    .cs-feature-group {
+      flex: 1;
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}
+
+/*-- -------------------------- -->
+<---    Fleet – Desktop Grid    -->
+<--- -------------------------- -*/
+/* Desktop - 1024px */
+@media only screen and (min-width: 64rem) {
+  #fleet-preview {
+    .cs-cars-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: (24/16rem);
+    }
+
+    .cs-car-image-wrap {
+      width: (272/16rem);
+      min-height: (240/16rem);
+    }
+  }
+}
+
+/*-- -------------------------- -->
+<---       CTA Enhancements     -->
+<--- -------------------------- -*/
+@media only screen and (min-width: 0rem) {
+  #cta-51 {
+    &:after {
+      content: "";
       position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: radial-gradient(rgba(200, 197, 188, 0.03) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
       z-index: 0;
     }
 
-    .cs-h3 {
-      font-size: (20/16rem);
-      font-weight: 700;
-      line-height: 1.2em;
-      margin: 0 0 (20/16rem) 0;
-      color: var(--primary);
-      z-index: 1;
-    }
-
-    .cs-item-text {
-      font-size: (16/16rem);
-      line-height: 1.5em;
-      margin: 0;
-      color: var(--bodyTextColor);
-    }
-  }
-}
-
-/* Tablet - 768px */
-@media only screen and (min-width: 48rem) {
-  #services-2198 {
-    .cs-container {
-      max-width: (1280/16rem);
-    }
-
-    .cs-card-group {
-      max-width: none;
-      /* 16px - 20px */
-      column-gap: clamp(1rem, 2.5vw, 1.25rem);
-    }
-
-    .cs-item {
-      grid-column: span 4;
-    }
-
-    .cs-picture {
-      margin-bottom: (52/16rem);
-    }
-  }
-}
-
-/*-- -------------------------- -->
-<---       Side By Side         -->
-<--- -------------------------- -*/
-
-/* Mobile - 360px */
-@media only screen and (min-width: 0rem) {
-  #sbs-2291 {
-    padding: var(--sectionPadding);
-    overflow: hidden;
-    background-color: #1a1a1a;
-    margin-bottom: -1px;
-
-    .cs-container {
-      width: 100%;
-      /* changes to 1280px at desktop */
-      max-width: (584/16rem);
-      margin: auto;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-    }
-
-    .cs-content {
-      /* set text align to left if content needs to be left aligned */
-      text-align: left;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      /* centers content horizontally, set to flex-start to left align */
-      align-items: flex-start;
-      position: relative;
-      z-index: 10;
-    }
-
-    .cs-text {
-      margin-bottom: (16/16rem);
-      &:last-of-type {
-        margin-bottom: (32/16rem);
-      }
-    }
-
-    .cs-features {
-      width: 100%;
-      margin: 0 0 (32/16rem);
-      /* 24px - 32px */
-      padding: clamp(1.5rem, 4vw, 2rem);
-      background-color: #fef5f4;
-      border-left: (4/16rem) solid var(--secondary);
-      border-radius: 15px;
-    }
-
-    .cs-h3 {
-      font-size: (16/16rem);
-      font-weight: 700;
-      line-height: 1.5em;
-      margin: 0 0 (12/16rem);
-      color: #1a1a1a;
-    }
-
-    .cs-ul {
-      font-size: (12/16rem);
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: (12/16rem);
-    }
-
-    .cs-li {
-      font-size: (14/16rem);
-      line-height: 1.5em;
-      list-style: none;
-      /* 20px - 24px */
-      padding-left: clamp(1.25rem, 3vw, 1.5rem);
-      color: #585b5d;
-      position: relative;
-
-      &::before {
-        content: "";
-        width: (8/16rem);
-        height: (8/16rem);
-        margin-top: (8/16rem);
-        background-color: var(--secondary);
-        display: block;
-        position: absolute;
-        top: 0;
-        left: 0;
-        transform: rotate(45deg);
-      }
-    }
-
-    .cs-image-group {
-      width: 100%;
-      height: 126vw;
-      max-height: (626/16rem);
-      display: block;
-      order: -1;
+    .cs-cta-text,
+    .cs-cta-actions {
       position: relative;
       z-index: 1;
-    }
-
-    .cs-picture {
-      /* big background image */
-      width: 100%;
-      display: block;
-      position: absolute;
-      top: 0;
-      bottom: (64/16rem);
-      left: 0;
-
-      img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        position: absolute;
-        top: 0;
-        left: 0;
-        border-radius: 15px;
-      }
-    }
-
-    .cs-box {
-      text-align: left;
-      width: 91%;
-      max-width: (450/16rem);
-      /* prevents padding and border from affecting height and width */
-      box-sizing: border-box;
-      /* 24px - 32px */
-      padding: clamp(1.5rem, 3vw, 2rem);
-      background-color: #fffcf3;
-      display: inline-flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-      column-gap: (24/16rem);
-      row-gap: (8/16rem);
-      position: absolute;
-      right: 50%;
-      bottom: 0;
-      z-index: 10;
-      transform: translate(50%);
-    }
-
-    .cs-number {
-      /* 31px - 49px */
-      font-size: clamp(1.9375rem, 4vw, 3.0625rem);
-      font-weight: 700;
-      line-height: 1.2em;
-      text-transform: uppercase;
-      margin: 0;
-      color: var(--General-Secondary, #ffc219);
-    }
-
-    .cs-heading {
-      font-size: (20/16rem);
-      font-weight: 700;
-      line-height: 1.2em;
-      margin: 0 0 (8/16rem);
-      color: var(--headerColor);
-    }
-
-    .cs-desc {
-      font-size: (16/16rem);
-      line-height: 1.5em;
-      color: var(--bodyTextColor);
-    }
-
-    .cs-graphic {
-      width: 150%;
-      height: auto;
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      z-index: -1;
-      transform: translate(-50%, -50%);
-    }
-  }
-}
-
-/* Tablet - 768px */
-@media only screen and (min-width: 48rem) {
-  #sbs-2291 {
-    .cs-box {
-      flex-direction: row;
-      align-items: center;
-    }
-  }
-}
-
-/* Desktop - 1024px */
-@media only screen and (min-width: 64rem) {
-  #sbs-2291 {
-    .cs-container {
-      max-width: (1280/16rem);
-      flex-direction: row;
-      align-items: stretch;
-      gap: (20/16rem);
-    }
-
-    .cs-content {
-      padding-left: (52/16rem);
-      padding-bottom: (108/16rem);
-    }
-
-    .cs-image-group {
-      height: auto;
-      min-height: (642/16rem);
-      max-height: 100%;
-    }
-
-    .cs-picture {
-      bottom: (64/16rem);
-    }
-  }
-}
-
-/*-- -------------------------- -->
-<---        Side By Side        -->
-<--- -------------------------- -*/
-
-/* Mobile - 360px */
-@media only screen and (min-width: 0rem) {
-  #sbs-2295 {
-    padding: var(--sectionPadding);
-    background-color: #1a1a1a;
-    overflow: hidden;
-    position: relative;
-    z-index: 1;
-    margin-bottom: -1px;
-
-    .cs-container {
-      width: 100%;
-      /* changes to 1280px at tablet */
-      max-width: (704/16rem);
-      margin: auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      /* 48px - 64px */
-      gap: clamp(3rem, 4vw, 4rem);
-    }
-
-    .cs-image-group {
-      /* scales the whole section down and ties the font size to the vw and stops at 75% of the vale of 1em, changes at desktop */
-      font-size: ~"min(1.98vw, .826rem)";
-      /* everything inside this box is in ems so we can scale it all down proportionally with a font size */
-      width: (738/16em);
-      height: (578/16em);
-      order: -1;
-      position: relative;
-      z-index: 1;
-      /* prevents flexbox from squishing it */
-      flex: none;
-    }
-
-    .cs-picture {
-      width: 100%;
-      height: 100%;
-      border-radius: 30px;
-      overflow: hidden;
-      display: block;
-
-      img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: left center;
-        top: 0;
-        left: 0;
-      }
-    }
-
-    .cs-picture-wrapper1 {
-      width: (412/16em);
-      height: (457/16em);
-      display: flex;
-      flex-direction: column;
-      gap: (16/16rem);
-      position: absolute;
-      top: 0;
-      left: 0;
-    }
-
-    .cs-picture-wrapper2 {
-      width: (413/16em);
-      height: (474/16em);
-      display: flex;
-      flex-direction: column-reverse;
-      gap: (16/16rem);
-      position: absolute;
-      right: 0;
-      bottom: 0;
-    }
-
-    .cs-tag {
-      /* 14px - 24px */
-      font-size: clamp(0.875rem, 1.4vw, 1.5rem);
-      font-weight: 700;
-      line-height: 1.2em;
       text-align: center;
-      color: var(--headerColor);
-    }
-
-    .cs-arrow {
-      width: (148/16em);
-      height: (54/16em);
-      position: absolute;
-      top: (242/16em);
-      left: (255/16em);
-      transform: rotate(30deg);
-    }
-
-    .cs-content {
-      /* set text align to center if content needs to be centrally aligned */
-      text-align: left;
       width: 100%;
-      max-width: (586/16rem);
       display: flex;
       flex-direction: column;
-      /* aligns content to the left, set to center to centrally align */
-      align-items: flex-start;
+      align-items: center;
     }
 
     .cs-title {
-      max-width: 30ch;
-    }
-
-    .cs-text {
-      margin-bottom: (16/16rem);
-
-      &:last-of-type {
-        margin-bottom: (24/16rem);
-      }
-    }
-
-    .cs-h3 {
-      font-size: (16/16rem);
-      font-weight: 700;
-      line-height: 1.5em;
-      margin: 0;
-      color: var(--headerColor);
-    }
-
-    .cs-ul {
-      margin: (12/16rem) 0 (32/16rem);
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: (12/16rem);
-    }
-
-    .cs-li {
-      font-size: (16/16rem);
-      line-height: 1.5em;
-      list-style: none;
-      /* 20px - 24px */
-      padding-left: clamp(1.25rem, 3vw, 1.5rem);
-      color: var(--bodyTextColor);
-      position: relative;
-
-      strong {
-        color: #1a1a1a;
-      }
-
-      &::before {
-        content: "";
-        width: (8/16rem);
-        height: (8/16rem);
-        margin-top: (8/16rem);
-        background-color: var(--secondary);
-        display: block;
-        position: absolute;
-        top: 0;
-        left: 0;
-        transform: rotate(45deg);
-      }
-    }
-  }
-}
-
-/* Tablet - 768px */
-@media only screen and (min-width: 48rem) {
-  #sbs-2295 {
-    .cs-container {
-      max-width: (1280/16rem);
-    }
-
-    .cs-image-group {
-      order: initial;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
     }
   }
 }
 
 /* Desktop - 1024px */
 @media only screen and (min-width: 64rem) {
-  #sbs-2295 {
+  #cta-51 {
     .cs-container {
       flex-direction: row;
-      align-items: stretch;
-    }
-
-    .cs-image-group {
-      font-size: ~"min(1.03vw, 1rem)";
-      height: auto;
-    }
-
-    .cs-picture-wrapper1 {
-      height: auto;
-      bottom: (121/16em);
-    }
-
-    .cs-picture-wrapper2 {
-      height: auto;
-      top: (104/16em);
-    }
-  }
-}
-
-/*-- -------------------------- -->
-<---        Side By Side        -->
-<--- -------------------------- -*/
-
-/* Mobile - 360px */
-@media only screen and (min-width: 0rem) {
-  #sbs-2296 {
-    padding: var(--sectionPadding);
-    background-color: #1a1a1a;
-    overflow: hidden;
-    position: relative;
-    z-index: 1;
-    margin-bottom: -1px;
-
-    .cs-container {
-      width: 100%;
-      /* changes to 1280px at tablet */
-      max-width: (704/16rem);
-      margin: auto;
-      display: flex;
-      flex-direction: column;
       align-items: center;
-      /* 48px - 64px */
-      gap: clamp(3rem, 4vw, 4rem);
+      justify-content: space-between;
+      gap: 3rem;
     }
 
-    .cs-image-group {
-      /* scales the whole section down and ties the font size to the vw and stops at 75% of the vale of 1em, changes at desktop */
-      font-size: ~"min(1.98vw, .826rem)";
-      /* everything inside this box is in ems so we can scale it all down proportionally with a font size */
-      width: (738/16em);
-      height: (578/16em);
-      order: -1;
-      position: relative;
-      z-index: 1;
-      /* prevents flexbox from squishing it */
-      flex: none;
-    }
-
-    .cs-picture {
-      width: 100%;
-      height: 100%;
-      border-radius: 30px;
-      overflow: hidden;
-      display: block;
-
-      img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: left center;
-        top: 0;
-        left: 0;
-      }
-    }
-
-    .cs-picture-wrapper1 {
-      width: (412/16em);
-      height: (457/16em);
-      display: flex;
-      flex-direction: column;
-      gap: (16/16rem);
-      position: absolute;
-      top: 0;
-      left: 0;
-    }
-
-    .cs-picture-wrapper2 {
-      width: (413/16em);
-      height: (474/16em);
-      display: flex;
-      flex-direction: column-reverse;
-      gap: (16/16rem);
-      position: absolute;
-      right: 0;
-      bottom: 0;
-    }
-
-    .cs-tag {
-      /* 14px - 24px */
-      font-size: clamp(0.875rem, 1.4vw, 1.5rem);
-      font-weight: 700;
-      line-height: 1.2em;
-      text-align: center;
-      color: var(--headerColor);
-    }
-
-    .cs-arrow {
-      width: (148/16em);
-      height: (54/16em);
-      position: absolute;
-      top: (242/16em);
-      left: (255/16em);
-      transform: rotate(30deg);
-    }
-
-    .cs-content {
-      /* set text align to center if content needs to be centrally aligned */
+    .cs-cta-text {
       text-align: left;
-      width: 100%;
-      max-width: (586/16rem);
-      display: flex;
-      flex-direction: column;
-      /* aligns content to the left, set to center to centrally align */
-      align-items: flex-start;
-      order: 0;
-    }
-
-    .cs-title {
-      max-width: 30ch;
-    }
-
-    .cs-text {
-      margin-bottom: (16/16rem);
-
-      &:last-of-type {
-        margin-bottom: (24/16rem);
-      }
-    }
-
-    .cs-h3 {
-      font-size: (16/16rem);
-      font-weight: 700;
-      line-height: 1.5em;
-      margin: 0;
-      color: var(--headerColor);
-    }
-
-    .cs-ul {
-      margin: (12/16rem) 0 (32/16rem);
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: (12/16rem);
-    }
-
-    .cs-li {
-      font-size: (16/16rem);
-      line-height: 1.5em;
-      list-style: none;
-      /* 20px - 24px */
-      padding-left: clamp(1.25rem, 3vw, 1.5rem);
-      color: var(--bodyTextColor);
-      position: relative;
-
-      strong {
-        color: #1a1a1a;
-      }
-
-      &::before {
-        content: "";
-        width: (8/16rem);
-        height: (8/16rem);
-        margin-top: (8/16rem);
-        background-color: var(--secondary);
-        display: block;
-        position: absolute;
-        top: 0;
-        left: 0;
-        transform: rotate(45deg);
-      }
-    }
-  }
-}
-
-/* Tablet - 768px */
-@media only screen and (min-width: 48rem) {
-  #sbs-2296 {
-    .cs-container {
-      max-width: (1280/16rem);
-    }
-
-    .cs-image-group {
-      order: initial;
-    }
-  }
-}
-
-/* Desktop - 1024px */
-@media only screen and (min-width: 64rem) {
-  #sbs-2296 {
-    .cs-container {
-      flex-direction: row;
-      align-items: stretch;
-    }
-
-    .cs-image-group {
-      font-size: ~"min(1.03vw, 1rem)";
-      height: auto;
-      order: 1;
-    }
-
-    .cs-content {
-      order: 0;
-    }
-
-    .cs-picture-wrapper1 {
-      height: auto;
-      bottom: (121/16em);
-    }
-
-    .cs-picture-wrapper2 {
-      height: auto;
-      top: (104/16em);
-    }
-  }
-}
-
-/*-- -------------------------- -->
-<---        Side By Side        -->
-<--- -------------------------- -*/
-
-/* Mobile - 360px */
-@media only screen and (min-width: 0rem) {
-  #sbs-2297 {
-    padding: var(--sectionPadding);
-    background-color: #1a1a1a;
-    overflow: hidden;
-    position: relative;
-    z-index: 1;
-    margin-bottom: -1px;
-
-    .cs-container {
-      width: 100%;
-      /* changes to 1280px at tablet */
-      max-width: (704/16rem);
-      margin: auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      /* 48px - 64px */
-      gap: clamp(3rem, 4vw, 4rem);
-    }
-
-    .cs-image-group {
-      /* scales the whole section down and ties the font size to the vw and stops at 75% of the vale of 1em, changes at desktop */
-      font-size: ~"min(1.98vw, .826rem)";
-      /* everything inside this box is in ems so we can scale it all down proportionally with a font size */
-      width: (738/16em);
-      height: (578/16em);
-      order: -1;
-      position: relative;
-      z-index: 1;
-      /* prevents flexbox from squishing it */
-      flex: none;
-    }
-
-    .cs-picture {
-      width: 100%;
-      height: 100%;
-      border-radius: 30px;
-      overflow: hidden;
-      display: block;
-
-      img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: left center;
-        top: 0;
-        left: 0;
-      }
-    }
-
-    .cs-picture-wrapper1 {
-      width: (412/16em);
-      height: (457/16em);
-      display: flex;
-      flex-direction: column;
-      gap: (16/16rem);
-      position: absolute;
-      top: 0;
-      left: 0;
-    }
-
-    .cs-picture-wrapper2 {
-      width: (413/16em);
-      height: (474/16em);
-      display: flex;
-      flex-direction: column-reverse;
-      gap: (16/16rem);
-      position: absolute;
-      right: 0;
-      bottom: 0;
-    }
-
-    .cs-tag {
-      /* 14px - 24px */
-      font-size: clamp(0.875rem, 1.4vw, 1.5rem);
-      font-weight: 700;
-      line-height: 1.2em;
-      text-align: center;
-      color: var(--headerColor);
-    }
-
-    .cs-arrow {
-      width: (148/16em);
-      height: (54/16em);
-      position: absolute;
-      top: (242/16em);
-      left: (255/16em);
-      transform: rotate(30deg);
-    }
-
-    .cs-content {
-      /* set text align to center if content needs to be centrally aligned */
-      text-align: left;
-      width: 100%;
-      max-width: (586/16rem);
-      display: flex;
-      flex-direction: column;
-      /* aligns content to the left, set to center to centrally align */
+      flex: 1;
+      max-width: (580/16rem);
       align-items: flex-start;
     }
 
-    .cs-title {
-      max-width: 30ch;
+    .cs-cta-actions {
+      flex-shrink: 0;
+      align-items: flex-start;
     }
 
-    .cs-text {
-      margin-bottom: (16/16rem);
-
-      &:last-of-type {
-        margin-bottom: (24/16rem);
-      }
-    }
-
-    .cs-h3 {
-      font-size: (16/16rem);
-      font-weight: 700;
-      line-height: 1.5em;
-      margin: 0;
-      color: var(--headerColor);
-    }
-
-    .cs-ul {
-      margin: (12/16rem) 0 (32/16rem);
-      padding: 0;
-      display: flex;
+    .cs-button-group {
       flex-direction: column;
-      gap: (12/16rem);
-    }
-
-    .cs-li {
-      font-size: (16/16rem);
-      line-height: 1.5em;
-      list-style: none;
-      /* 20px - 24px */
-      padding-left: clamp(1.25rem, 3vw, 1.5rem);
-      color: var(--bodyTextColor);
-      position: relative;
-
-      strong {
-        color: #1a1a1a;
-      }
-
-      &::before {
-        content: "";
-        width: (8/16rem);
-        height: (8/16rem);
-        margin-top: (8/16rem);
-        background-color: var(--secondary);
-        display: block;
-        position: absolute;
-        top: 0;
-        left: 0;
-        transform: rotate(45deg);
-      }
-    }
-  }
-}
-
-/* Tablet - 768px */
-@media only screen and (min-width: 48rem) {
-  #sbs-2297 {
-    .cs-container {
-      max-width: (1280/16rem);
-    }
-
-    .cs-image-group {
-      order: initial;
-    }
-  }
-}
-
-/* Desktop - 1024px */
-@media only screen and (min-width: 64rem) {
-  #sbs-2297 {
-    .cs-container {
-      flex-direction: row;
-      align-items: stretch;
-    }
-
-    .cs-image-group {
-      font-size: ~"min(1.03vw, 1rem)";
-      height: auto;
-    }
-
-    .cs-picture-wrapper1 {
-      height: auto;
-      bottom: (121/16em);
-    }
-
-    .cs-picture-wrapper2 {
-      height: auto;
-      top: (104/16em);
+      align-items: flex-start;
     }
   }
 }
 
 /*-- -------------------------- -->
-<---            CTA             -->
+<---             CTA            -->
 <--- -------------------------- -*/
 
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
   #cta-51 {
     padding: var(--sectionPadding);
+    background: linear-gradient(145deg, #0a0c10 0%, #141820 55%, #0a0c10 100%);
     position: relative;
-    background-color: #1a1a1a;
+    overflow: hidden;
+
+    &:before {
+      content: "";
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(
+        circle,
+        rgba(200, 197, 188, 0.1) 0%,
+        transparent 70%
+      );
+      border-radius: 50%;
+      bottom: -150px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
 
     .cs-container {
       width: 100%;
@@ -1120,93 +609,49 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      /* 48px - 64px */
-      gap: clamp(3rem, 6vw, 4rem);
+      gap: clamp(2rem, 4vw, 3rem);
+      position: relative;
+      z-index: 1;
     }
 
     .cs-content {
-      /* set text align to left if content needs to be left aligned */
       text-align: center;
       width: 100%;
       display: flex;
       flex-direction: column;
-      /* centers content horizontally, set to flex-start to left align */
       align-items: center;
     }
 
     .cs-title {
-      color: var(--bodyTextColorWhite);
-      max-width: 30ch;
+      color: #fff;
+      max-width: 22ch;
+      font-size: clamp(2rem, 4.5vw, 3rem);
     }
 
     .cs-text {
-      margin-bottom: (16/16rem);
-      color: var(--bodyTextColorWhite);
-      opacity: 0.8;
+      margin-bottom: (8/16rem);
+      color: rgba(255, 255, 255, 0.7);
+
       &:last-of-type {
         margin-bottom: (32/16rem);
       }
     }
 
-    .cs-picture {
-      height: 100%;
-      width: 100%;
-      display: block;
-      position: absolute;
-      z-index: -1;
-      top: 0;
-      left: 0;
-      z-index: -1;
-
-      &:before {
-        /* black color overlay */
-        content: "";
-        position: absolute;
-        display: block;
-        height: 100%;
-        width: 100%;
-        background: #000;
-        opacity: 0.8;
-        top: 0;
-        left: 0;
-        z-index: 1;
-      }
-
-      img {
-        position: absolute;
-        top: 0;
-        left: 0;
-        height: 100%;
-        width: 100%;
-        object-fit: cover;
-      }
-    }
-
-    .cs-button-box {
+    .cs-button-group {
       display: flex;
       flex-direction: column;
-      align-items: center; /* Center the buttons horizontally */
-      gap: 1rem;
-      width: 100%;
-      padding: 2rem 0; /* Top and bottom padding on mobile */
-    }
-
-    .cs-button-solid {
-      display: inline-block; /* This is key to making them only as wide as their content */
-      width: auto !important; /* Override any existing width settings */
-      min-width: 10rem; /* Minimum width for consistency */
-      text-align: center;
+      align-items: center;
+      gap: (12/16rem);
     }
   }
 }
 
-/* Desktop - 1024px */
-@media only screen and (min-width: 64rem) {
-  .cs-button-box {
-    display: flex !important;
-    flex-direction: row !important; /* This is the key property to make buttons horizontal */
-    justify-content: center !important;
-    gap: 1.5rem !important;
-    padding: 1rem 3rem !important;
+/* Tablet - 768px */
+@media only screen and (min-width: 48rem) {
+  #cta-51 {
+    .cs-button-group {
+      flex-direction: row;
+      justify-content: center;
+    }
   }
 }

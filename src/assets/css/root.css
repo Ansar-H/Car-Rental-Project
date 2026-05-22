@@ -5,109 +5,278 @@
 /* CodeStitch Root and Helpers */
 @media only screen and (min-width: 0rem) {
   :root {
-    --primary: #eda708;
-    --primaryLight: #ffba43;
-    --secondary: #ffba43;
-    --secondaryLight: #ffba43;
-    --headerColor: #fff;
-    --bodyTextColor: #f7f7f7;
+    /* Brand */
+    --primary: #c8c5bc;
+    --primaryLight: #e8e5de;
+    --primaryDeep: #a8a59c;
+    --secondary: #c8c5bc;
+    --secondaryLight: #dedad3;
+
+    /* Text */
+    --headerColor: #fafbfc;
+    --bodyTextColor: rgba(250, 251, 252, 0.78);
     --bodyTextColorWhite: #fafbfc;
-    /* 13px - 16px */
-    --topperFontSize: clamp(0.8125rem, 1.6vw, 1rem);
-    /* 31px - 49px */
-    --headerFontSize: clamp(1.9375rem, 3.9vw, 3.0625rem);
-    --bodyFontSize: 1rem;
-    /* 60px - 100px top and bottom */
-    --sectionPadding: clamp(3.75rem, 7.82vw, 6.25rem) 1rem;
+    --textMuted: rgba(250, 251, 252, 0.55);
+    --textFaint: rgba(250, 251, 252, 0.4);
+
+    /* Surfaces — warm OLED-blacks for a luxury auto feel */
+    --surface-0: #050507;
+    --surface-1: #0a0a0e;
+    --surface-2: #0e0e14;
+    --surface-3: #14141a;
+    --surface-4: #1c1c24;
+    --surface-5: #26262f;
+
+    /* Hairlines */
+    --hairline-1: rgba(200, 197, 188, 0.08);
+    --hairline-2: rgba(200, 197, 188, 0.14);
+    --hairline-3: rgba(200, 197, 188, 0.22);
+
+    /* State */
+    --live: #4ade80;
+    --on-rent: #f87171;
+
+    /* Motion */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-soft: cubic-bezier(0.32, 0.72, 0, 1);
+
+    /* Type */
+    --topperFontSize: 0.6875rem;
+    /* 40px - 84px display headers */
+    --headerFontSize: clamp(2.25rem, 5.2vw, 4.5rem);
+    --bodyFontSize: 1.0625rem;
+    /* 96px - 160px top and bottom for premium breathing room */
+    --sectionPadding: clamp(6rem, 12vw, 10rem) 1rem;
+  }
+  html {
+    scroll-behavior: smooth;
   }
   body {
     margin: 0;
     padding: 0;
+    background-color: var(--surface-1);
+    font-family: "Outfit", "Roboto", system-ui, -apple-system, sans-serif;
+    color: var(--bodyTextColorWhite);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
   *,
   *:before,
   *:after {
-    /* prevents padding from affecting height and width */
     box-sizing: border-box;
   }
+  *::selection {
+    background: rgba(200, 197, 188, 0.25);
+    color: #fafbfc;
+  }
+
+  /* Fixed grain overlay — subtle film noise so surfaces don't read digital */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    background-size: 220px;
+  }
+
+  /* Ambient cursor glow (initialised by JS) */
+  #cs-cursor-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200, 197, 188, 0.08) 0%, transparent 55%);
+    pointer-events: none;
+    z-index: 0;
+    mix-blend-mode: screen;
+    will-change: transform;
+  }
+
   .cs-topper {
     font-size: var(--topperFontSize);
-    line-height: 1.2em;
+    line-height: 1;
     text-transform: uppercase;
     text-align: inherit;
-    letter-spacing: 0.1em;
-    font-weight: 700;
+    letter-spacing: 0.22em;
+    font-weight: 600;
     color: var(--primary);
-    margin-bottom: 0.25rem;
-    display: block;
+    margin-bottom: 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4375rem;
+    padding: 0.4375rem 0.75rem 0.4375rem 0.625rem;
+    background: rgba(200, 197, 188, 0.04);
+    border: 1px solid var(--hairline-1);
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .cs-topper:before {
+    content: "";
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 8px rgba(200, 197, 188, 0.5);
+    flex: none;
   }
   .cs-title {
     font-size: var(--headerFontSize);
-    font-weight: 900;
-    line-height: 1.2em;
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
     text-align: inherit;
-    max-width: 43.75rem;
-    margin: 0 0 1rem 0;
+    max-width: 22ch;
+    margin: 0 0 1.25rem 0;
     color: var(--headerColor);
     position: relative;
+    text-wrap: balance;
   }
   .cs-text {
     font-size: var(--bodyFontSize);
-    line-height: 1.5em;
+    line-height: 1.6;
     text-align: inherit;
     width: 100%;
-    max-width: 40.625rem;
+    max-width: 38rem;
     margin: 0;
     color: var(--bodyTextColor);
+    text-wrap: pretty;
   }
   .cs-text-footer {
     margin: 0;
     max-width: 40.625rem;
     width: 100%;
-    font-size: var(--bodyFontSize);
-    line-height: 1.5em;
-    color: #bababa;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--textMuted);
     text-align: inherit;
   }
+
+  /* Scroll reveals — base state, animated state set by IntersectionObserver in animations.js */
+  .cs-fade-up {
+    opacity: 0;
+    transform: translateY(2rem);
+    filter: blur(6px);
+    transition: opacity 0.9s var(--ease-out), transform 1s var(--ease-out), filter 0.9s var(--ease-out);
+    will-change: opacity, transform, filter;
+  }
+  .cs-fade-up.cs-animated {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+  .cs-fade-in {
+    opacity: 0;
+    transition: opacity 0.9s var(--ease-out);
+  }
+  .cs-fade-in.cs-animated {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cs-fade-up,
+    .cs-fade-in {
+      opacity: 1;
+      transform: none;
+      filter: none;
+      transition: none;
+    }
+  }
+
+  /* ------------------------------------------ */
+  /*           Premium Pill Buttons             */
+  /* ------------------------------------------ */
   .cs-button-solid {
-    font-size: 1rem;
+    font-family: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    line-height: 1;
     text-align: center;
-    /* 46px - 56px */
-    line-height: clamp(2.875rem, 5.5vw, 3.5rem);
-    width: 11.25rem;
     text-decoration: none;
-    font-weight: 700;
-    /* clips corners of the before element */
-    overflow: hidden;
     margin: 0;
-    color: var(--primary);
-    padding: 0;
-    background-color: #1a1a1a;
-    border-radius: 30px;
-    border: 2px solid var(--primary);
-    display: inline-block;
+    color: #0a0a0e;
+    min-width: 9rem;
+    padding: 1rem 1.75rem;
+    background: linear-gradient(180deg, #f4f1ea 0%, #c8c5bc 100%);
+    border: none;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
     position: relative;
     z-index: 1;
-    transition: color 0.3s;
+    overflow: hidden;
+    box-sizing: border-box;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset, 0 0 0 1px rgba(0, 0, 0, 0.06), 0 10px 28px -10px rgba(200, 197, 188, 0.5);
+    cursor: pointer;
+    transition: transform 0.35s var(--ease-out), box-shadow 0.4s var(--ease-out);
   }
   .cs-button-solid:before {
     content: "";
     position: absolute;
-    display: block;
-    height: 100%;
-    width: 0%;
-    background: #000;
-    opacity: 1;
-    top: 0;
-    left: 0;
-    z-index: -1;
-    transition: width 0.3s;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 60%);
+    opacity: 0;
+    transition: opacity 0.3s var(--ease-out);
+    pointer-events: none;
   }
   .cs-button-solid:hover {
-    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.55) inset, 0 0 0 1px rgba(0, 0, 0, 0.06), 0 18px 40px -12px rgba(200, 197, 188, 0.55);
   }
   .cs-button-solid:hover:before {
-    width: 100%;
+    opacity: 1;
+  }
+  .cs-button-solid:active {
+    transform: translateY(0);
+  }
+  .cs-button-solid:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+
+  .cs-button-ghost {
+    font-family: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    line-height: 1;
+    text-align: center;
+    padding: 1rem 1.75rem;
+    text-decoration: none;
+    margin: 0;
+    color: var(--bodyTextColorWhite);
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 999px;
+    border: 1px solid var(--hairline-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 9rem;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: transform 0.35s var(--ease-out), background 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+    cursor: pointer;
+  }
+  .cs-button-ghost:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--hairline-3);
+  }
+  .cs-button-ghost:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
   }
   .cs-button-solid-dark {
     font-size: 1rem;
@@ -148,21 +317,19 @@
   .cs-button-transparent {
     font-size: 1rem;
     text-align: center;
-    /* 46px - 56px */
     line-height: clamp(2.875rem, 5.5vw, 3.5rem);
-    width: 11.25rem;
+    min-width: 10rem;
+    padding: 0 1.75rem;
     text-decoration: none;
     font-weight: 700;
-    /* clips corners of the before element */
     margin: 0;
-    color: var(--primary);
-    padding: 0;
-    background-color: #1a1a1a;
-    border-radius: 30px;
-    border: 2px solid var(--primary);
+    color: #0d0f12;
+    background-color: var(--primary);
+    border-radius: 0.5rem;
+    border: none;
     display: inline-block;
     z-index: 1;
-    transition: color 0.3s;
+    transition: background-color 0.3s, box-shadow 0.3s, transform 0.2s;
     background: transparent;
     border: 2px solid #000;
     color: #000;
@@ -175,15 +342,15 @@
     display: block;
     height: 100%;
     width: 0%;
-    background: #000;
-    opacity: 1;
+    background: rgba(255, 255, 255, 0.15);
     top: 0;
     left: 0;
     z-index: -1;
     transition: width 0.3s;
   }
   .cs-button-transparent:hover {
-    color: #fff;
+    box-shadow: 0 0 28px rgba(200, 197, 188, 0.3);
+    transform: translateY(-2px);
   }
   .cs-button-transparent:hover:before {
     width: 100%;
@@ -204,21 +371,19 @@
   .cs-button-transparent-white {
     font-size: 1rem;
     text-align: center;
-    /* 46px - 56px */
     line-height: clamp(2.875rem, 5.5vw, 3.5rem);
-    width: 11.25rem;
+    min-width: 10rem;
+    padding: 0 1.75rem;
     text-decoration: none;
     font-weight: 700;
-    /* clips corners of the before element */
     margin: 0;
-    color: var(--primary);
-    padding: 0;
-    background-color: #1a1a1a;
-    border-radius: 30px;
-    border: 2px solid var(--primary);
+    color: #0d0f12;
+    background-color: var(--primary);
+    border-radius: 0.5rem;
+    border: none;
     display: inline-block;
     z-index: 1;
-    transition: color 0.3s;
+    transition: background-color 0.3s, box-shadow 0.3s, transform 0.2s;
     background: transparent;
     border: 2px solid #fff;
     color: #fff;
@@ -231,15 +396,15 @@
     display: block;
     height: 100%;
     width: 0%;
-    background: #000;
-    opacity: 1;
+    background: rgba(255, 255, 255, 0.15);
     top: 0;
     left: 0;
     z-index: -1;
     transition: width 0.3s;
   }
   .cs-button-transparent-white:hover {
-    color: #fff;
+    box-shadow: 0 0 28px rgba(200, 197, 188, 0.3);
+    transform: translateY(-2px);
   }
   .cs-button-transparent-white:hover:before {
     width: 100%;
@@ -282,7 +447,7 @@
     margin: 0;
     overflow-x: hidden;
     padding: 0;
-    font-family: "Roboto", Arial, sans-serif;
+    font-family: "Outfit", "Roboto", Arial, sans-serif;
     font-size: 100%;
     color: var(--bodyTextColor);
   }
@@ -391,13 +556,21 @@ html {
   }
   #cs-navigation {
     width: 100%;
-    padding: 1.25rem 1rem;
-    /* prevents padding and border from affecting height and width */
+    padding: 0.875rem 1rem;
     box-sizing: border-box;
-    background-color: #1a1a1a;
-    box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+    background: linear-gradient(to bottom, rgba(8, 8, 12, 0.92), rgba(10, 10, 14, 0.78));
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    border-bottom: 1px solid rgba(200, 197, 188, 0.08);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    transition: background 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     position: fixed;
     z-index: 10000;
+  }
+  #cs-navigation.cs-scrolled {
+    background: linear-gradient(to bottom, rgba(6, 6, 10, 0.98), rgba(8, 8, 12, 0.94));
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    border-bottom-color: rgba(200, 197, 188, 0.14);
   }
   #cs-navigation:before {
     content: "";
@@ -432,25 +605,71 @@ html {
     display: flex;
     justify-content: flex-end;
     align-items: center;
+    gap: 0.75rem;
   }
   #cs-navigation .cs-logo {
-    width: 70%;
-    max-width: 13.75rem;
-    height: 100%;
+    width: auto;
+    max-width: none;
+    height: auto;
     margin: 0 auto 0 0;
     padding: 0;
-    /* prevents padding and border from affecting height and width */
     box-sizing: border-box;
-    display: flex;
-    justify-content: center;
+    display: inline-flex;
     align-items: center;
+    gap: 0.625rem;
+    text-decoration: none;
     z-index: 10;
   }
-  #cs-navigation .cs-logo img {
-    width: 100%;
-    height: 100%;
-    /* ensures the image never overflows the container. It stays contained within it's width and height and expands to fill it then stops once it reaches an edge */
-    object-fit: contain;
+  #cs-navigation .cs-logo-mark {
+    position: relative;
+    width: 2.125rem;
+    height: 2.125rem;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 60%), #14141a;
+    border: 1px solid rgba(200, 197, 188, 0.18);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+  #cs-navigation .cs-logo-mark-letter {
+    font-family: "Outfit", sans-serif;
+    font-size: 0.875rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--primary);
+    line-height: 1;
+    margin-top: 1px;
+  }
+  #cs-navigation .cs-logo-mark-ring {
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    border: 1px solid rgba(200, 197, 188, 0.08);
+    pointer-events: none;
+  }
+  #cs-navigation .cs-logo-lockup {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.0625rem;
+    line-height: 1;
+  }
+  #cs-navigation .cs-logo-wordmark {
+    font-family: "Outfit", sans-serif;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #fafbfc;
+    line-height: 1.05;
+  }
+  #cs-navigation .cs-logo-wordmark em {
+    font-style: normal;
+    font-weight: 400;
+    color: rgba(250, 251, 252, 0.65);
+  }
+  #cs-navigation .cs-logo-subline {
+    display: none;
   }
   #cs-navigation .cs-toggle {
     width: 3.5rem;
@@ -518,7 +737,9 @@ html {
     height: auto;
     padding-bottom: 2.4em;
     opacity: 0;
-    background-color: #1a1a1a;
+    background-color: rgba(8, 8, 12, 0.99);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     box-shadow: inset rgba(0, 0, 0, 0.2) 0px 8px 24px;
     overflow: hidden;
     position: absolute;
@@ -541,7 +762,7 @@ html {
     flex-direction: column;
     align-items: center;
     gap: 1.25rem;
-    background-color: #1a1a1a;
+    background-color: transparent;
   }
   #cs-navigation .cs-li {
     width: 100%;
@@ -608,6 +829,17 @@ html {
   #cs-navigation .cs-li-link:hover {
     color: var(--primary);
   }
+  #cs-navigation .cs-logo-text {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  #cs-navigation .cs-logo-text em {
+    font-style: normal;
+    color: var(--primary);
+  }
   #cs-navigation .cs-button-solid {
     display: none;
   }
@@ -619,18 +851,26 @@ html {
 @media only screen and (min-width: 64rem) {
   #cs-navigation {
     width: 100%;
-    padding: 0 1rem;
-    /* prevents padding and border from affecting height and width */
+    padding: 0 1.5rem;
     box-sizing: border-box;
-    background-color: #1a1a1a;
+    background: linear-gradient(to bottom, rgba(8, 8, 12, 0.85), rgba(10, 10, 14, 0.7));
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    border-bottom: 1px solid rgba(200, 197, 188, 0.08);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    transition: background 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), padding 0.3s ease;
     position: fixed;
     z-index: 10000;
   }
+  #cs-navigation.cs-scrolled {
+    background: linear-gradient(to bottom, rgba(6, 6, 10, 0.98), rgba(8, 8, 12, 0.94));
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    border-bottom-color: rgba(200, 197, 188, 0.14);
+  }
   #cs-navigation .cs-container {
     width: 100%;
-    /* same height as the cs-ul-wrapper */
-    height: 5.8125rem;
-    max-width: 80rem;
+    height: 5.25rem;
+    max-width: 82.5rem;
     margin: auto;
     display: flex;
     justify-content: flex-end;
@@ -642,29 +882,104 @@ html {
     display: none;
   }
   #cs-navigation .cs-logo {
-    width: 18.4%;
-    max-width: 21.875rem;
-    height: 2rem;
-    /* margin-right auto pushes everything away from it to the right */
+    width: auto;
+    max-width: none;
+    height: auto;
     margin: 0 auto 0 0;
-    padding: 0;
-    display: flex;
-    justify-content: center;
+    padding: 0.375rem 0.875rem 0.375rem 0.375rem;
+    border-radius: 999px;
+    display: inline-flex;
     align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
     z-index: 100;
+    transition: background 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  #cs-navigation .cs-logo img {
-    width: 100%;
-    height: 100%;
-    /* ensures the image never overflows the container. It stays contained within it's width and height and expands to fill it then stops once it reaches an edge */
-    object-fit: contain;
+  #cs-navigation .cs-logo:hover {
+    background: rgba(255, 255, 255, 0.03);
+  }
+  #cs-navigation .cs-logo:hover .cs-logo-mark {
+    border-color: rgba(200, 197, 188, 0.35);
+  }
+  #cs-navigation .cs-logo-mark {
+    position: relative;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 60%), #14141a;
+    border: 1px solid rgba(200, 197, 188, 0.2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 6px 18px rgba(0, 0, 0, 0.5);
+    transition: border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  #cs-navigation .cs-logo-mark-letter {
+    font-family: "Outfit", sans-serif;
+    font-size: 1.0625rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--primary);
+    line-height: 1;
+    margin-top: 1px;
+  }
+  #cs-navigation .cs-logo-mark-ring {
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 1px solid rgba(200, 197, 188, 0.1);
+    pointer-events: none;
+  }
+  #cs-navigation .cs-logo-lockup {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.1875rem;
+    line-height: 1;
+  }
+  #cs-navigation .cs-logo-wordmark {
+    font-family: "Outfit", sans-serif;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #fafbfc;
+    line-height: 1.05;
+  }
+  #cs-navigation .cs-logo-wordmark em {
+    font-style: normal;
+    font-weight: 400;
+    color: rgba(250, 251, 252, 0.6);
+  }
+  #cs-navigation .cs-logo-subline {
+    font-size: 0.625rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: rgba(250, 251, 252, 0.5);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4375rem;
+    line-height: 1;
+  }
+  #cs-navigation .cs-logo-live {
+    width: 0.4375rem;
+    height: 0.4375rem;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6);
+    animation: cs-nav-live-pulse 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    flex: none;
   }
   #cs-navigation .cs-ul-wrapper {
-    /* absolutely positioned to be dead center */
     position: absolute;
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 999px;
+    padding: 0.3125rem;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
   }
   #cs-navigation .cs-ul {
     width: 100%;
@@ -673,150 +988,257 @@ html {
     display: flex;
     justify-content: flex-start;
     align-items: center;
-    /* 20px - 36px */
-    gap: clamp(1.25rem, 2.6vw, 2.25rem);
+    gap: 0.25rem;
   }
   #cs-navigation .cs-li {
     list-style: none;
-    padding: 2.25rem 0;
-    /* prevent flexbox from squishing it */
+    padding: 0;
     flex: none;
   }
   #cs-navigation .cs-li-link {
-    /* 14px - 16px */
-    font-size: clamp(0.875rem, 0.6vw, 1rem);
-    line-height: 1.5em;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1;
     text-decoration: none;
     text-transform: uppercase;
+    letter-spacing: 0.12em;
     margin: 0;
-    color: var(--bodyTextColorWhite);
-    display: block;
+    color: rgba(250, 251, 252, 0.72);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4375rem;
+    padding: 0.6875rem 1.0625rem;
+    border-radius: 999px;
     position: relative;
-    transition: color 0.3s;
+    transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  #cs-navigation .cs-li-link:before {
+    content: "";
+    width: 0.25rem;
+    height: 0.25rem;
+    border-radius: 50%;
+    background: var(--primary);
+    opacity: 0;
+    transform: scale(0.4);
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   }
   #cs-navigation .cs-li-link:hover {
-    color: var(--primary);
+    color: #fafbfc;
+    background: rgba(255, 255, 255, 0.04);
   }
   #cs-navigation .cs-li-link.cs-active {
-    color: var(--primary);
+    color: #fafbfc;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+  #cs-navigation .cs-li-link.cs-active:before {
+    opacity: 1;
+    transform: scale(1);
   }
   #cs-navigation .cs-button-solid {
-    font-size: 1rem;
-    /* 46px - 56px */
-    line-height: clamp(2.875em, 5.5vw, 3.5em);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1;
     text-decoration: none;
-    font-weight: 700;
     text-align: center;
     margin: 0;
-    color: #fff;
-    min-width: 9.375rem;
-    padding: 0 2rem;
-    background-color: var(--primary);
-    display: inline-block;
+    color: #0a0a0e;
+    min-width: 0;
+    padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+    background: linear-gradient(180deg, #f4f1ea 0%, #c8c5bc 100%);
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
     position: relative;
     z-index: 1;
-    /* prevents padding from adding to the width */
+    overflow: hidden;
     box-sizing: border-box;
-    transition: color 0.3s;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset, 0 0 0 1px rgba(0, 0, 0, 0.06), 0 8px 24px -8px rgba(200, 197, 188, 0.45);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   }
   #cs-navigation .cs-button-solid:before {
     content: "";
     position: absolute;
-    height: 100%;
-    width: 0%;
-    background: #fff;
-    opacity: 1;
-    top: 0;
-    left: 0;
-    z-index: -1;
-    transition: width 0.3s;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 60%);
+    opacity: 0;
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
   }
   #cs-navigation .cs-button-solid:hover {
-    color: #1a1a1a;
+    transform: translateY(-1px);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 0 0 1px rgba(0, 0, 0, 0.06), 0 14px 32px -10px rgba(200, 197, 188, 0.55);
   }
   #cs-navigation .cs-button-solid:hover:before {
-    width: 100%;
+    opacity: 1;
+  }
+  #cs-navigation .cs-button-solid:hover .cs-button-icon {
+    transform: translate(2px, -2px) rotate(8deg);
+  }
+  #cs-navigation .cs-button-solid:active {
+    transform: translateY(0);
+  }
+  #cs-navigation .cs-button-label {
+    position: relative;
+    z-index: 1;
+  }
+  #cs-navigation .cs-button-icon {
+    position: relative;
+    z-index: 1;
+    width: 1.625rem;
+    height: 1.625rem;
+    border-radius: 50%;
+    background: #0a0a0e;
+    color: #f4f1ea;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes cs-nav-live-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.5);
+    }
+    50% {
+      box-shadow: 0 0 0 5px rgba(74, 222, 128, 0);
+    }
   }
 }
 /*-- -------------------------- -->
 <---          Footer            -->
 <--- -------------------------- -*/
-/* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
   #cs-footer-842 {
-    padding: var(--sectionPadding);
-    /* 30px - 50px */
-    padding-bottom: clamp(1.875rem, 5vw, 3.125rem);
-    background-color: #1a1a1a;
+    padding: clamp(5rem, 10vw, 8rem) 1rem clamp(2rem, 4vw, 3rem);
+    background: var(--surface-0);
     position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border-top: 1px solid var(--hairline-1);
+  }
+  #cs-footer-842:before {
+    content: "";
+    position: absolute;
+    width: 70rem;
+    height: 70rem;
+    background: radial-gradient(circle, rgba(200, 197, 188, 0.06) 0%, transparent 60%);
+    border-radius: 50%;
+    top: -45rem;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(80px);
   }
   #cs-footer-842 .cs-wave {
-    width: 100%;
-    height: auto;
-    position: absolute;
-    left: 0;
-    bottom: 99%;
+    display: none;
   }
   #cs-footer-842 .cs-container {
     width: 100%;
-    /* reset on tablet */
-    max-width: 34.375rem;
+    max-width: 82.5rem;
     margin: auto;
     display: flex;
     justify-content: flex-start;
     align-items: flex-start;
     flex-wrap: wrap;
-    column-gap: 3rem;
-    row-gap: 2rem;
+    column-gap: clamp(2rem, 5vw, 4rem);
+    row-gap: 2.5rem;
+    position: relative;
+    z-index: 1;
   }
   #cs-footer-842 .cs-logo-group {
-    /* takes up all the space, lets the other ul's wrap below it */
     width: 100%;
     position: relative;
   }
+  /* Replace the broken logo image with a typographic wordmark matching the nav */
   #cs-footer-842 .cs-logo {
-    width: 13.125rem;
+    width: auto;
     height: auto;
-    margin: 0 0 1.5rem 0;
-    display: block;
+    margin: 0 0 1.25rem 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
   }
   #cs-footer-842 .cs-logo-img {
-    width: 100%;
-    height: auto;
+    display: none;
+  }
+  /* Replicate the nav's "E" mark + wordmark with CSS only */
+  #cs-footer-842 .cs-logo:before {
+    content: "E";
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 60%), #14141a;
+    border: 1px solid var(--hairline-3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Outfit", sans-serif;
+    font-size: 1.0625rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--primary);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 6px 18px rgba(0, 0, 0, 0.5);
+    flex: none;
+  }
+  #cs-footer-842 .cs-logo:after {
+    content: "Elite Rentals";
+    font-family: "Outfit", sans-serif;
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--bodyTextColorWhite);
+  }
+  #cs-footer-842 .cs-text-footer {
+    color: var(--textMuted);
+    max-width: 34rem;
   }
   #cs-footer-842 .cs-social {
     display: inline-flex;
     justify-content: flex-start;
-    gap: 0.75em;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
   }
   #cs-footer-842 .cs-social-link {
-    width: 2rem;
-    height: 2rem;
-    background-color: #484848;
+    width: 2.25rem;
+    height: 2.25rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--hairline-2);
     border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
     position: relative;
     z-index: 1;
-    transition: transform 0.3s, background-color 0.3s;
+    transition: transform 0.3s var(--ease-out), background 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
   }
   #cs-footer-842 .cs-social-link:hover {
-    background-color: var(--primaryLight);
-    transform: translateY(-0.1875rem);
-  }
-  #cs-footer-842 .cs-social-link:hover .cs-social-img {
-    filter: grayscale(1) brightness(1000%);
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--hairline-3);
+    transform: translateY(-2px);
   }
   #cs-footer-842 .cs-social-img {
-    height: 0.75rem;
+    height: 0.875rem;
     width: auto;
     display: block;
+    filter: brightness(0) saturate(100%) invert(85%) sepia(7%) saturate(258%) hue-rotate(15deg) brightness(96%) contrast(89%);
+  }
+  #cs-footer-842 .cs-ul-wrapper {
+    display: flex;
+    flex-direction: column;
   }
   #cs-footer-842 .cs-header {
-    font-size: 1.25rem;
-    line-height: 1.5em;
-    font-weight: 700;
+    font-size: 0.6875rem;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
     margin: 0 0 1.25rem 0;
     color: var(--primary);
     display: block;
@@ -831,81 +1253,73 @@ html {
   }
   #cs-footer-842 .cs-ul-1 {
     width: 100%;
-    max-width: 21.875rem;
-    flex-direction: row;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    column-gap: 2rem;
+    max-width: 18rem;
+    flex-direction: column;
   }
   #cs-footer-842 .cs-ul-1 .cs-li {
-    width: 44%;
+    width: 100%;
   }
   #cs-footer-842 .cs-li {
     list-style: none;
   }
   #cs-footer-842 .cs-link {
-    font-size: 1rem;
+    font-size: 0.9375rem;
     text-decoration: none;
-    line-height: 1.5em;
+    line-height: 1.5;
     text-align: left;
-    color: #bababa;
+    color: var(--bodyTextColor);
     display: inline-flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 0.5rem;
-    transition: color 0.3s;
+    transition: color 0.3s var(--ease-out), gap 0.3s var(--ease-out);
   }
-  #cs-footer-842 .cs-link:hover {
-    color: var(--primary);
+  #cs-footer-842 .cs-ul-1 .cs-link:hover {
+    color: var(--primaryLight);
+    gap: 0.75rem;
   }
   #cs-footer-842 .cs-icon {
-    width: 1.25rem;
+    width: 1rem;
     height: auto;
-    margin-right: 0.125rem;
+    flex: none;
     display: block;
+    filter: brightness(0) saturate(100%) invert(85%) sepia(7%) saturate(258%) hue-rotate(15deg) brightness(96%) contrast(89%);
   }
   #cs-footer-842 .cs-bottom {
     text-align: center;
     width: 100%;
-    max-width: 80rem;
-    /* 48px - 64px */
-    margin: clamp(3rem, 7vw, 4rem) auto 0;
+    max-width: 82.5rem;
+    margin: clamp(3rem, 6vw, 4.5rem) auto 0;
     padding-top: 1.5rem;
-    border-top: 1px solid #484848;
+    border-top: 1px solid var(--hairline-1);
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    align-items: center;
     gap: 0.75rem;
-  }
-  #cs-footer-842 .cs-credit,
-  #cs-footer-842 .cs-bottom-link,
-  #cs-footer-842 .cs-credit-link {
-    /* 14px - 16px */
-    font-size: clamp(0.875rem, 1.5vw, 1rem);
-    line-height: 1.5em;
-    text-decoration: none;
-    width: auto;
-    margin: 0;
-    color: #bababa;
-    display: inline-block;
     position: relative;
-    transition: color 0.3s;
+    z-index: 1;
   }
   #cs-footer-842 .cs-credit {
-    width: 100%;
-  }
-  #cs-footer-842 .cs-credit-link {
-    /* 14px - 16px */
-    font-size: clamp(0.875rem, 1.5vw, 1rem);
-    line-height: 1.5em;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--textFaint);
     text-decoration: none;
-    width: auto;
+    width: 100%;
     margin: 0;
-    color: #bababa;
     display: inline-block;
-    position: relative;
+    letter-spacing: 0.02em;
   }
-  #cs-footer-842 .cs-credit-link:hover {
-    color: var(--primary);
+  #cs-footer-842 .cs-credit-link,
+  #cs-footer-842 .cs-bottom-link {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    text-decoration: none;
+    color: var(--textFaint);
+    transition: color 0.3s var(--ease-out);
+  }
+  #cs-footer-842 .cs-credit-link:hover,
+  #cs-footer-842 .cs-bottom-link:hover {
+    color: var(--primaryLight);
   }
   #cs-footer-842 .cs-bottom-links {
     width: 100%;
@@ -913,63 +1327,116 @@ html {
     justify-content: center;
     align-items: center;
   }
-  #cs-footer-842 .cs-bottom-link {
-    display: flex;
-    align-items: center;
-  }
-  #cs-footer-842 .cs-bottom-link:hover {
-    color: var(--primary);
-  }
   #cs-footer-842 .cs-bottom-link:last-of-type:before {
-    /* seperator */
     content: "";
     width: 1px;
-    height: 0.875rem;
+    height: 0.75rem;
     margin: 0 0.75rem;
-    background: currentColor;
-    opacity: 1;
+    background: var(--hairline-3);
     display: block;
   }
 }
 /* Tablet - 768px */
 @media only screen and (min-width: 48rem) {
-  #cs-footer-842 .cs-container {
-    max-width: 80rem;
-    /* 48px - 64px */
-    row-gap: clamp(3rem, 7vw, 4rem);
-  }
   #cs-footer-842 .cs-bottom {
     justify-content: space-between;
     flex-wrap: nowrap;
   }
   #cs-footer-842 .cs-credit {
+    width: auto;
     text-align: left;
   }
   #cs-footer-842 .cs-bottom-links {
+    width: auto;
     justify-content: flex-end;
   }
 }
 /* Small Desktop - 1024px */
 @media only screen and (min-width: 64rem) {
   #cs-footer-842 .cs-container {
-    /* pushes all flex children to the top */
     align-items: flex-start;
     justify-content: flex-end;
     flex-wrap: nowrap;
   }
   #cs-footer-842 .cs-logo-group {
-    width: 30%;
-    max-width: 25rem;
-    /* pushes everything to the right of it as far as possible in a flexbox */
+    width: 32%;
+    max-width: 24rem;
     margin-right: auto;
   }
-  #cs-footer-842 .cs-text {
+  #cs-footer-842 .cs-text-footer {
     width: 100%;
   }
-  #cs-footer-842 .cs-social {
-    flex-direction: row;
+}
+/*-- -------------------------- -->
+<---          Marquee           -->
+<--- -------------------------- -*/
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media only screen and (min-width: 0rem) {
+  #marquee-strip {
+    width: 100%;
+    overflow: hidden;
+    padding: 1.125rem 0;
+    background: linear-gradient(90deg, var(--surface-0) 0%, var(--surface-2) 50%, var(--surface-0) 100%);
+    border-top: 1px solid var(--hairline-1);
+    border-bottom: 1px solid var(--hairline-1);
     position: relative;
-    top: auto;
-    right: auto;
+    z-index: 1;
+  }
+  #marquee-strip::before,
+  #marquee-strip::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 8rem;
+    z-index: 2;
+    pointer-events: none;
+  }
+  #marquee-strip::before {
+    left: 0;
+    background: linear-gradient(90deg, var(--surface-0), transparent);
+  }
+  #marquee-strip::after {
+    right: 0;
+    background: linear-gradient(-90deg, var(--surface-0), transparent);
+  }
+  .cs-marquee-track {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    animation: marquee-scroll 40s linear infinite;
+    will-change: transform;
+  }
+  .cs-marquee-item {
+    font-family: "Outfit", sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--textMuted);
+    padding: 0 1.25rem;
+  }
+  .cs-marquee-sep {
+    font-size: 0.5rem;
+    color: var(--primary);
+    opacity: 0.4;
+    padding: 0;
+    align-self: center;
+    /* Replace text dot with a tiny diamond mark */
+    width: 0.25rem;
+    height: 0.25rem;
+    border-radius: 1px;
+    background: var(--primary);
+    transform: rotate(45deg);
+    display: inline-block;
+    overflow: hidden;
+    text-indent: -9999px;
   }
 }

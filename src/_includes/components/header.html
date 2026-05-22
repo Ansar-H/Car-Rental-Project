@@ -4,17 +4,21 @@
 
 <header id="cs-navigation">
   <div class="cs-container">
-    <!--Nav Logo-->
-    <a href="/" class="cs-logo" aria-label="back to home">
-      <img
-        src="/assets/images/southwest-prestige-hire-logo.png"
-        alt="logo"
-        width="300"
-        height="40"
-        aria-hidden="true"
-        decoding="async"
-      />
+    <!--Brand Lockup-->
+    <a href="/" class="cs-logo" aria-label="Elite Rentals — back to home">
+      <span class="cs-logo-mark" aria-hidden="true">
+        <span class="cs-logo-mark-letter">E</span>
+        <span class="cs-logo-mark-ring"></span>
+      </span>
+      <span class="cs-logo-lockup">
+        <span class="cs-logo-wordmark">Elite <em>Rentals</em></span>
+        <span class="cs-logo-subline">
+          <span class="cs-logo-live" aria-hidden="true"></span>
+          Bristol — Live Availability
+        </span>
+      </span>
     </a>
+
     <!--Navigation List-->
     <nav class="cs-nav" role="navigation">
       <!--Mobile Nav Toggle-->
@@ -40,7 +44,7 @@
               href="/about"
               class="cs-li-link {{ 'cs-active' if 'about' == page.fileSlug }}"
             >
-              About Us
+              About
             </a>
           </li>
           <li class="cs-li">
@@ -48,7 +52,7 @@
               href="/our-fleet"
               class="cs-li-link {{ 'cs-active' if 'our-fleet' == page.fileSlug }}"
             >
-              Our Fleet
+              Fleet
             </a>
           </li>
           <li class="cs-li">
@@ -56,12 +60,20 @@
               href="/contact"
               class="cs-li-link {{ 'cs-active' if 'contact' == page.fileSlug }}"
             >
-              Contact Us
+              Contact
             </a>
           </li>
         </ul>
       </div>
     </nav>
-    <a href="/contact" class="cs-button-solid">Contact Us</a>
+
+    <a href="/contact" class="cs-button-solid">
+      <span class="cs-button-label">Book Now</span>
+      <span class="cs-button-icon" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 11L11 3M11 3H4.5M11 3V9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </a>
   </div>
 </header>
