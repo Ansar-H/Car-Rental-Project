@@ -11,14 +11,12 @@
     --primaryDeep: #a8a59c;
     --secondary: #c8c5bc;
     --secondaryLight: #dedad3;
-
     /* Text */
     --headerColor: #fafbfc;
     --bodyTextColor: rgba(250, 251, 252, 0.78);
     --bodyTextColorWhite: #fafbfc;
     --textMuted: rgba(250, 251, 252, 0.55);
     --textFaint: rgba(250, 251, 252, 0.4);
-
     /* Surfaces — warm OLED-blacks for a luxury auto feel */
     --surface-0: #050507;
     --surface-1: #0a0a0e;
@@ -26,20 +24,16 @@
     --surface-3: #14141a;
     --surface-4: #1c1c24;
     --surface-5: #26262f;
-
     /* Hairlines */
     --hairline-1: rgba(200, 197, 188, 0.08);
     --hairline-2: rgba(200, 197, 188, 0.14);
     --hairline-3: rgba(200, 197, 188, 0.22);
-
     /* State */
     --live: #4ade80;
     --on-rent: #f87171;
-
     /* Motion */
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     --ease-soft: cubic-bezier(0.32, 0.72, 0, 1);
-
     /* Type */
     --topperFontSize: 0.6875rem;
     /* 40px - 84px display headers */
@@ -70,7 +64,6 @@
     background: rgba(200, 197, 188, 0.25);
     color: #fafbfc;
   }
-
   /* Fixed grain overlay — subtle film noise so surfaces don't read digital */
   body::after {
     content: "";
@@ -83,7 +76,6 @@
     background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
     background-size: 220px;
   }
-
   /* Ambient cursor glow (initialised by JS) */
   #cs-cursor-glow {
     position: fixed;
@@ -98,7 +90,6 @@
     mix-blend-mode: screen;
     will-change: transform;
   }
-
   .cs-topper {
     font-size: var(--topperFontSize);
     line-height: 1;
@@ -158,7 +149,6 @@
     color: var(--textMuted);
     text-align: inherit;
   }
-
   /* Scroll reveals — base state, animated state set by IntersectionObserver in animations.js */
   .cs-fade-up {
     opacity: 0;
@@ -179,16 +169,6 @@
   .cs-fade-in.cs-animated {
     opacity: 1;
   }
-  @media (prefers-reduced-motion: reduce) {
-    .cs-fade-up,
-    .cs-fade-in {
-      opacity: 1;
-      transform: none;
-      filter: none;
-      transition: none;
-    }
-  }
-
   /* ------------------------------------------ */
   /*           Premium Pill Buttons             */
   /* ------------------------------------------ */
@@ -243,7 +223,6 @@
     outline: 2px solid var(--primary);
     outline-offset: 3px;
   }
-
   .cs-button-ghost {
     font-family: inherit;
     font-size: 0.9375rem;
@@ -424,6 +403,15 @@
   }
   .cs-hide-on-mobile {
     display: none;
+  }
+}
+@media only screen and (min-width: 0rem) and (prefers-reduced-motion: reduce) {
+  .cs-fade-up,
+  .cs-fade-in {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
   }
 }
 /* Desktop - 1024px */

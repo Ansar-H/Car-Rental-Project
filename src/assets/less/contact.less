@@ -1,275 +1,289 @@
 /*-- -------------------------- -->
 <---          Contact           -->
 <--- -------------------------- -*/
-
-/* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
   #contact-1388 {
-    padding-top: clamp(10rem, 25vw, 15rem);
-    padding-right: var(--sectionPaddingRight, 1rem);
-    padding-bottom: var(--sectionPaddingBottom, 3.75rem);
-    padding-left: var(--sectionPaddingLeft, 1rem);
-    background-color: #0d1b2a;
+    padding: clamp(9rem, 22vw, 14rem) 1rem clamp(4rem, 8vw, 7rem) 1rem;
+    background: var(--surface-1);
     position: relative;
     z-index: 1;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  #contact-1388:before {
+    content: "";
+    position: absolute;
+    width: 60rem;
+    height: 60rem;
+    background: radial-gradient(circle, rgba(200, 197, 188, 0.07) 0%, transparent 60%);
+    border-radius: 50%;
+    top: -28rem;
+    left: -22rem;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(60px);
+  }
+  #contact-1388:after {
+    content: "";
+    position: absolute;
+    width: 44rem;
+    height: 44rem;
+    background: radial-gradient(circle, rgba(200, 197, 188, 0.06) 0%, transparent 60%);
+    border-radius: 50%;
+    bottom: -18rem;
+    right: -16rem;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(60px);
+  }
+  #contact-1388 .cs-container {
+    width: 100%;
+    max-width: 82.5rem;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-direction: column;
+    gap: clamp(2.5rem, 4vw, 3.5rem);
+    position: relative;
+    z-index: 1;
+  }
+  #contact-1388 .cs-content {
+    text-align: left;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  #contact-1388 .cs-title {
+    max-width: 18ch;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    color: var(--headerColor);
+    background: linear-gradient(135deg, #ffffff 30%, #e8e5de 70%, var(--primary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  #contact-1388 .cs-text {
+    margin-bottom: 1.5rem;
+    color: var(--bodyTextColor);
+    max-width: 34rem;
+  }
+  #contact-1388 .cs-text:last-of-type {
+    margin-bottom: 2.5rem;
+  }
+  #contact-1388 .cs-ul {
+    text-align: left;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    position: relative;
+  }
+  #contact-1388 .cs-li {
+    list-style: none;
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: linear-gradient(180deg, rgba(200, 197, 188, 0.04) 0%, rgba(20, 20, 26, 0.4) 100%);
+    border: 1px solid var(--hairline-1);
+    border-radius: 1.25rem;
+    transition: border-color 0.3s var(--ease-out);
+  }
+  #contact-1388 .cs-li:hover {
+    border-color: var(--hairline-3);
+  }
+  #contact-1388 .cs-li:hover .cs-icon-wrapper {
+    transform: scale(1.05);
+    border-color: var(--hairline-3);
+  }
+  #contact-1388 .cs-flex-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1875rem;
+  }
+  #contact-1388 .cs-header {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin: 0;
+    color: var(--primary);
+    display: block;
+  }
+  #contact-1388 .cs-link {
+    font-size: 1rem;
+    line-height: 1.4;
+    text-decoration: none;
+    color: var(--headerColor);
+    display: block;
+    position: relative;
+    font-weight: 500;
+  }
+  #contact-1388 .cs-link:hover {
+    color: var(--primary);
+  }
+  #contact-1388 .cs-icon-wrapper {
+    width: 3rem;
+    height: 3rem;
+    margin: 0;
+    border-radius: 50%;
+    background: linear-gradient(180deg, rgba(200, 197, 188, 0.12), rgba(200, 197, 188, 0.04));
+    border: 1px solid var(--hairline-2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: transform 0.4s var(--ease-out), border-color 0.3s var(--ease-out);
+  }
+  #contact-1388 .cs-icon {
+    width: 1.25rem;
+    height: auto;
+    display: block;
+    filter: brightness(0) saturate(100%) invert(85%) sepia(7%) saturate(258%) hue-rotate(15deg) brightness(96%) contrast(89%);
+  }
 
-    .cs-select {
-      font-size: (16/16rem);
-      width: 100%;
-      /* 46px - 56px */
-      height: clamp(2.875rem, 5.5vw, 3.5rem);
-      /* prevents padding from adding to height and width */
-      box-sizing: border-box;
-      padding: 0 (24/16rem);
-      background-color: #fff;
-      color: #0d1b2a;
-      border: 1px solid #d1d1d1; /* Add border to all inputs */
-      border-radius: 8px; /* Consistent border radius */
-      transition: border-color 0.3s ease; /* Smooth transition for hover/focus */
-
-      margin-top: (16/16rem);
-
-      &:focus {
-        outline: none;
-        border-color: #1e90ff; /* Gold border on focus - matches your brand color */
-        box-shadow: 0 0 0 2px rgba(30, 144, 255, 0.3); /* Subtle glow effect */
-      }
-
-      &::placeholder {
-        color: #767676;
-      }
-    }
-
-    .cs-container {
-      width: 100%;
-      /* changes to 1280px at tablet */
-      max-width: (584/16rem);
-      margin: auto;
-      display: flex;
-      justify-content: center;
-      align-items: stretch;
-      flex-direction: column;
-      column-gap: auto;
-      /* 48px - 64px */
-      gap: clamp(2rem, 3vw, 3rem);
-      position: relative;
-    }
-
-    .cs-content {
-      /* set text align to left if content needs to be left aligned */
-      text-align: left;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      /* centers content horizontally, set to flex-start to left align */
-      align-items: flex-start;
-    }
-
-    .cs-title {
-      max-width: 23ch;
-    }
-
-    .cs-text {
-      margin-bottom: (16/16rem);
-      &:last-of-type {
-        margin-bottom: (32/16rem);
-      }
-      color: #f7f7f7;
-    }
-
-    .cs-ul {
-      text-align: left;
-      width: 100%;
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: (24/16rem);
-      position: relative;
-    }
-
-    .cs-li {
-      list-style: none;
-      display: flex;
-      justify-content: flex-start;
-      align-items: flex-start;
-      gap: (20/16rem);
-
-      &:hover {
-        .cs-icon-wrapper {
-          transform: scale(1.1);
-        }
-      }
-    }
-
-    .cs-header {
-      font-size: (20/16rem);
-      font-weight: 700;
-      line-height: 1.2em;
-      margin-bottom: (12/16rem);
-      color: var(--headerColor);
-      display: block;
-    }
-
-    .cs-link {
-      font-size: (16/16rem);
-      line-height: 1.5em;
-      text-decoration: none;
-      color: #f7f7f7;
-      display: block;
-      position: relative;
-
-      &:hover {
-        text-decoration: underline;
-      }
-    }
-
-    .cs-icon-wrapper {
-      width: (60/16rem);
-      height: (60/16rem);
-      margin: 0;
-      border-radius: 50%;
-      border: 1px solid #bababa;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      /* prevents flexbox from squishing it */
-      flex: none;
-      transition: transform 0.3s;
-    }
-
-    .cs-icon {
-      width: (24/16rem);
-      height: auto;
-      display: block;
-    }
-
-    .cs-form {
-      width: 100%;
-      max-width: (630/16rem);
-      /* 24px - 48px top and bottom */
-      /* 16px - 48px left and right */
-      padding: clamp(1.5rem, 5.18vw, 3rem) clamp(1rem, 4vw, 3rem);
-      /* prevents flexbox from affecting height and width */
-      box-sizing: border-box;
-      background-color: #fff;
-      border-radius: (16/16rem);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: (12/16rem);
-    }
-
-    .cs-h3 {
-      /* 20px - 39px */
-      font-size: clamp(1.25rem, 3vw, 2.4375rem);
-      line-height: 1.2em;
-      font-weight: 700;
-      margin: 0 0 (4/16rem) 0;
-      color: #0d1b2a;
-    }
-
-    .cs-label {
-      /* 14px - 16px */
-      font-size: clamp(0.875rem, 1.5vw, 1rem);
-      width: 100%;
-      color: var(--headerColor);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-      gap: (4/16rem);
-      margin-bottom: (2/16rem) !important;
-    }
-
-    .cs-input {
-      font-size: (16/16rem);
-      width: 100%;
-      height: (56/16rem);
-      padding: 0;
-      padding-left: (24/16rem);
-      color: #0d1b2a;
-      background-color: #fff;
-      border-radius: (8/16rem);
-      border: 1px solid #d1d1d1;
-      /* prevents padding from adding to height and width */
-      box-sizing: border-box;
-      &:focus {
-        outline: none;
-        border-color: #1e90ff; /* Gold border on focus - matches your brand color */
-        box-shadow: 0 0 0 2px rgba(30, 144, 255, 0.3); /* Subtle glow effect */
-      }
-
-      &::placeholder {
-        color: #7d799c;
-        opacity: 0.6;
-      }
-    }
-
-    .cs-textarea {
-      min-height: (120/16rem);
-      padding-top: (24/16rem);
-      margin-bottom: (12/16rem);
-      font-family: inherit;
-    }
-
-    .cs-submit {
-      width: 100%;
-      min-width: (200/16rem);
-      border: none;
-
-      &:hover {
-        color: #fff;
-        cursor: pointer;
-      }
-    }
+  /* ---------- Glass form card ---------- */
+  #contact-1388 .cs-form {
+    width: 100%;
+    max-width: 100%;
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+    box-sizing: border-box;
+    background: linear-gradient(180deg, rgba(200, 197, 188, 0.04) 0%, rgba(20, 20, 26, 0.5) 100%);
+    border: 1px solid var(--hairline-2);
+    border-radius: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  #contact-1388 .cs-form:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(200, 197, 188, 0.5) 50%, transparent);
+    pointer-events: none;
+  }
+  #contact-1388 .cs-h3 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    margin: 0 0 0.25rem 0;
+    color: var(--headerColor);
+  }
+  #contact-1388 .cs-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    width: 100%;
+    color: var(--primary);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin: 0;
+  }
+  #contact-1388 .cs-input,
+  #contact-1388 .cs-select {
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+    width: 100%;
+    height: 3.25rem;
+    padding: 0 1.125rem;
+    color: var(--headerColor);
+    background: rgba(8, 8, 12, 0.5);
+    border-radius: 0.75rem;
+    border: 1px solid var(--hairline-2);
+    box-sizing: border-box;
+    transition: border-color 0.3s var(--ease-out), background 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+  }
+  #contact-1388 .cs-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'><path d='M3 5.5L7 9.5L11 5.5' stroke='%23c8c5bc' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 1.125rem center;
+    padding-right: 2.75rem;
+  }
+  #contact-1388 .cs-input:hover,
+  #contact-1388 .cs-select:hover {
+    border-color: var(--hairline-3);
+    background: rgba(8, 8, 12, 0.6);
+  }
+  #contact-1388 .cs-input:focus,
+  #contact-1388 .cs-select:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: rgba(8, 8, 12, 0.7);
+    box-shadow: 0 0 0 4px rgba(200, 197, 188, 0.1);
+  }
+  #contact-1388 .cs-input::placeholder {
+    color: var(--textFaint);
+    opacity: 1;
+  }
+  #contact-1388 .cs-textarea {
+    min-height: 9rem;
+    height: auto;
+    padding: 1rem 1.125rem;
+    resize: vertical;
+  }
+  #contact-1388 .cs-submit {
+    width: 100%;
+    margin-top: 0.5rem;
+    min-width: 0;
+  }
+  #contact-1388 .cs-submit:hover {
+    cursor: pointer;
   }
 }
-
 /* Tablet - 768px */
 @media only screen and (min-width: 48rem) {
-  #contact-1388 {
-    padding-top: clamp(8rem, 15vw, 12rem);
-    .cs-container {
-      max-width: (1280/16rem);
-      flex-direction: row;
-      justify-content: space-between;
-    }
-
-    .cs-content {
-      width: 47%;
-      /* prevents flexbox from squishing it */
-      flex: none;
-    }
-
-    .cs-submit {
-      width: auto;
-    }
+  #contact-1388 .cs-container {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
   }
-}
-
-/* Desktop - 1024px */
-@media only screen and (min-width: 64rem) {
-  #contact-1388 {
-    .cs-form {
-      width: 46%;
-      max-width: (578/16rem);
-    }
-
-    .cs-submit {
-      width: auto;
-    }
+  #contact-1388 .cs-content {
+    width: 44%;
+    flex: none;
+    position: sticky;
+    top: 7.5rem;
   }
-}
-
-/* Large Desktop - 1500px */
-@media only screen and (min-width: 93.75rem) {
-  #contact-1388 {
-    .cs-graphic {
-      display: block;
-    }
+  #contact-1388 .cs-form {
+    width: 52%;
+    max-width: 36rem;
+    flex: none;
+  }
+  /* Two-column field rows */
+  #contact-1388 .cs-row {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+  }
+  #contact-1388 .cs-submit {
+    width: auto;
+    align-self: flex-start;
   }
 }

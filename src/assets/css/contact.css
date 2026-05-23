@@ -152,7 +152,6 @@
     display: block;
     filter: brightness(0) saturate(100%) invert(85%) sepia(7%) saturate(258%) hue-rotate(15deg) brightness(96%) contrast(89%);
   }
-
   /* ---------- Glass form card ---------- */
   #contact-1388 .cs-form {
     width: 100%;
